@@ -162,3 +162,80 @@ describe('Explain availability', () => {
     );
   });
 });
+
+describe('Code review regression tests', () => {
+  it('V1: accepts a valid alternative explanation', async () => {
+    const explanation =
+      'The room is available because no booking conflicts.';
+
+    const adapter = async () => ({ explanation });
+
+    const result = await explainAvailability(base, adapter);
+
+    expect(result.explanation).toBe(explanation);
+  });
+
+  it('V1: rejects more than two sentences', async () => {
+    const adapter = async () => ({
+      explanation: 'The room is available. It is free. You can book it.',
+    });
+
+    const result = await explainAvailability(base, adapter);
+
+    expect(result.explanation).toBe(
+      'The room is available for the requested time.'
+    );
+  });
+
+  it('V2: rejects a negative timeout', async () => {
+    const adapter = vi.fn(mockAdapter);
+
+    await expect(
+      explainAvailability(base, adapter, -1)
+    ).rejects.toThrow('Invalid timeout configuration');
+
+    expect(adapter).not.toHaveBeenCalled();
+  });
+
+  it('V2: rejects a zero timeout', async () => {
+    await expect(
+      explainAvailability(base, mockAdapter, 0)
+    ).rejects.toThrow('Invalid timeout configuration');
+  });
+
+  it('V2: rejects NaN timeout', async () => {
+    await expect(
+      explainAvailability(base, mockAdapter, NaN)
+    ).rejects.toThrow('Invalid timeout configuration');
+  });
+
+  it('V2: rejects an infinite timeout', async () => {
+    await expect(
+      explainAvailability(base, mockAdapter, Infinity)
+    ).rejects.toThrow('Invalid timeout configuration');
+  });
+
+  it('V2: rejects timeout outside timer range', async () => {
+    await expect(
+      explainAvailability(base, mockAdapter, 2147483648)
+    ).rejects.toThrow('Invalid timeout configuration');
+  });
+
+  it('V5: accepts a room label of exactly 60 characters', async () => {
+    const result = await explainAvailability({
+      ...base,
+      roomLabel: 'A'.repeat(60),
+    });
+
+    expect(result.explanation).toContain('available');
+  });
+
+  it('V5: rejects a whitespace-only room label', async () => {
+    await expect(
+      explainAvailability({
+        ...base,
+        roomLabel: '   ',
+      })
+    ).rejects.toThrow('Invalid explanation input');
+  });
+});

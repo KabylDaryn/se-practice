@@ -1,5 +1,7 @@
 
 import type { ReasonCode } from './booking';
+export const SYSTEM_INSTRUCTION =
+  'Explain the deterministic availability result in no more than two sentences and 280 characters. Never change isAvailable, contradict reasonCode, invent booking details, or mention times outside the provided input.';
 
 export type ExplainInput = {
   roomLabel: string;
@@ -104,6 +106,13 @@ export async function explainAvailability(
   if (!validateInput(input)) {
     throw new Error('Invalid explanation input.');
   }
+  if (
+  !Number.isInteger(timeoutMs) ||
+  timeoutMs <= 0 ||
+  timeoutMs > 2147483647
+) {
+  throw new Error('Invalid timeout configuration.');
+}
 
   const safeInput = {
     ...input,

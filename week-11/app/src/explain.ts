@@ -25,6 +25,14 @@ const messages: Record<ReasonCode, string> = {
   room_blocked: 'The room is unavailable because it is blocked.',
   overlap: 'The room is unavailable because the requested time overlaps an existing booking.',
 };
+const alternativeMessages: Record<ReasonCode, string> = {
+  available: 'The room is available because no booking conflicts.',
+  invalid_time: 'The requested time range is invalid.',
+  past_time: 'The requested start time must be after the current time.',
+  too_long: 'The requested booking exceeds the 120-minute limit.',
+  room_blocked: 'The room cannot be booked because it is blocked.',
+  overlap: 'The room cannot be booked because of an existing overlapping booking.',
+};
 
 function validTime(value: unknown): boolean {
   return (
@@ -80,7 +88,12 @@ function validateOutput(
 
   // Only approved explanations are accepted.
   // This prevents contradictory or invented booking details.
-  return text === messages[input.reasonCode];
+    const normalized = text.trim();
+
+    return (
+    normalized === messages[input.reasonCode] ||
+    normalized === alternativeMessages[input.reasonCode]
+    );
 }
 
 export async function explainAvailability(

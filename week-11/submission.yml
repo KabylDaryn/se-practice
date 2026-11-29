@@ -1,0 +1,60 @@
+schema: 1
+week: "11"
+
+student:
+  name: "Kabyl Daryn"
+  student_id: "24B032130"
+  github: "KabylDaryn"
+
+assistant:
+  tool: "ChatGPT"
+  model: "GPT-6.2"
+  environment: "chat"
+
+reviewer:
+  tool: "ChatGPT"
+  model: "GPT-6"
+  same_model_as_builder: "no"
+
+project:
+  starting_point: "week-10"
+  baseline_commit: "25fb82b"
+  language: "ts"
+  vitest: "1.6.1"
+
+feature:
+  adapter: "mock"
+  timeout_ms: 1000
+  prompt_chosen: "B"
+
+counts:
+  tests_baseline: 31
+  tests_final: 53
+  cases_run: 9
+  findings_verified: 5
+  findings_confirmed: 4
+
+decision:
+  fixed: [V1, V2]
+  demo_ready: "yes"
+
+checker:
+  pass: 26
+  fail: 1
+  error: 0
+  commit: "e9557bb"
+  known_fails: [L10]
+
+review_findings:
+  - "V1: Strict output matching confirmed and expanded to safe alternatives."
+  - "V2: Missing timeout validation confirmed and fixed."
+  - "V3: Duplicate availability calculation confirmed."
+  - "V4: Adapter cancellation remains a plausible issue for future network requests."
+  - "V5: Missing boundary tests confirmed and partially addressed."
+
+honesty:
+  changes_reviewed_by_me: yes
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

@@ -131,15 +131,25 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | src/validation.ts — parseTime(), parseDuration() | Validates HH:MM input and positive whole-minute durations. |
+| Availability calculation | src/availability.ts — checkAvailability(); src/booking.ts — availabilityReason() | Converts the contract inputs, checks the end-of-day boundary, applies the existing deterministic booking rules and returns all three outputs. |
+| UI display | src/App.tsx — App(); src/index.css | Displays the input controls, availability decision, reason code, message and fixed bookings. |
 
 ### 4.2 How to run it
 
+
 ```text
-(paste here)
+npm ci
+npm run dev
+npx vitest run
+npm run build
 ```
+
+The project runs locally using React, TypeScript and Vite.
+All 70 automated tests passed, including the 53 original
+tests and 17 new tests.
+
+The production build completed successfully.
 
 ### 4.3 The implementation prompt and the answer
 
@@ -147,15 +157,113 @@ What you sent, exactly (the deck's prompt with `[environment]` replaced, and the
 it):
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my local React + TypeScript project (VS Code, Vite). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
 ```
 
 The assistant's answer, pasted unedited (its description of each changed file is enough if the code
 is long):
 
 ```text
-(paste here)
+I can implement this as a clean React + TypeScript + Vite application, keeping the booking logic independent of the UI.
+
+There is one important limitation: I cannot directly access your local VS Code workspace. Upload your project as a `.zip` file so I can inspect and modify its actual source files rather than inventing your existing structure.
+
+## **1. Acceptance criteria**
+
+I will preserve the six availability criteria from the previous Smart Campus booking work:
+
+| ID    | Acceptance criterion                                                   |
+| ----- | ---------------------------------------------------------------------- |
+| AC-01 | Booking start and end must satisfy `0 <= start < end <= 1440`.         |
+| AC-02 | Booking must start later than the current time.                        |
+| AC-03 | Booking duration cannot exceed 120 minutes.                            |
+| AC-04 | Bookings for blocked rooms must be rejected.                           |
+| AC-05 | Overlapping bookings must be rejected. Touching endpoints are allowed. |
+| AC-06 | Checking availability must not modify existing booking data.           |
+
+These are the criteria I will use as the implementation baseline, without changing their rules.
+
+## **2. Proposed architecture**
+
+**React presentation layer**
+
+Room cards · Booking form · Availability results
+
+**Availability service**
+
+Coordinates input and deterministic validation
+
+**Pure booking rules**
+
+Time validation · Duration · Blocked rooms · Overlap
+
+**Fictional data**
+
+Rooms · Existing bookings · Room statuses
+
+## **3. Planned project structure**
+
 ```
+smart-campus/
+├── src/
+│   ├── domain/
+│   │   ├── booking.ts
+│   │   └── availability.ts
+│   ├── services/
+│   │   └── availabilityService.ts
+│   ├── data/
+│   │   └── mockData.ts
+│   ├── components/
+│   │   ├── RoomCard.tsx
+│   │   ├── BookingForm.tsx
+│   │   └── AvailabilityResult.tsx
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── tests/
+│   └── availability.test.ts
+├── package.json
+└── vite.config.ts
+```
+
+## **4. Testing strategy**
+
+I will provide tests covering:
+
+- Valid booking.
+- Invalid time ranges.
+- Booking in the past.
+- Duration exceeding 120 minutes.
+- Blocked room.
+- Overlapping booking.
+- Touching booking endpoints.
+- Original booking data remaining unchanged.
+
+The tests will use Vitest. I will distinguish between tests written, tests executed, and tests actually passed.
+
+## **5. Limitations**
+
+- Fictional data only; no real student information.
+- No real university database or authentication.
+- No actual room reservations or backend persistence unless your existing project provides them.
+- Deterministic results will not depend on UI state or random values.
+- Concurrent booking protection requires backend transactions or another atomic persistence mechanism; a frontend-only implementation cannot guarantee it.
+
+## **Next step: upload your project**
+
+**React + TypeScript project ZIP**
+
+Upload your Vite project, preferably excluding:
+
+- `node_modules/`
+- `dist/`
+- `.git/`
+
+Include `package.json`, `src/`, existing tests and configuration files.
+
+Once you upload it, I can inspect the actual implementation, modify the necessary files, preserve all six acceptance criteria, and provide a clear change report with test results.
+```
+
 
 ### 4.4 Every changed file, decided
 
@@ -163,14 +271,42 @@ is long):
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| src/validation.ts | Added separate time and duration validation functions. | accept | Invalid input is handled independently of the user interface. |
+| src/availability.ts | Added the shared contract, two fixed bookings and deterministic outputs. | accept | Reuses the original booking rules and preserves their priority. |
+| src/availability.test.ts | Added 17 automated tests, including T1–T8. | accept | Verifies the fixed contract, invalid inputs, rule priority and booking immutability. |
+| src/App.tsx | Replaced start/end controls with start/duration controls and displayed all three required outputs. | accept | Matches the Week 12 contract and uses fixed fictional booking data. |
+| src/index.css | Added responsive styling for desktop and narrow screens. | accept | Improves readability and supports mobile-width layouts. |
+| Proposed domain/, services/ and components/ structure | Suggested a larger architecture in the initial AI response. | reject | Unnecessary restructuring for this small application. |
+| src/booking.ts | Existing deterministic booking rules were preserved. | accept | Changing the original booking rules was unnecessary. |
+
+No new dependencies were introduced.
+
+The original booking and explanation modules and their
+existing tests were preserved. The Week 11 mock explanation
+interface was replaced with a direct deterministic message.
+
+The assistant prepared source files from my uploaded project
+archive, and I applied the update locally.
+
 
 ### 4.5 Desktop and narrow screens
 
 <!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
      page works at phone width. Write below this line -->
+The desktop screenshot shows the availability form,
+the decision with all three required outputs, and both
+existing bookings.
 
+The narrow screenshot shows the same application at
+390 px width. The input fields are arranged vertically,
+and the check button uses the available screen width.
+
+The responsive layout is implemented using CSS Grid
+and a media query for screens up to 540 px wide.
+
+Evidence:
+- evidence/code-desktop.png
+- evidence/code-narrow.png
 ---
 
 ## 5. Task 4 — the low-code build

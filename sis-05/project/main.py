@@ -47,9 +47,14 @@ def main():
 
         elif choice == "3":
             show_expenses(tracker.get_expenses())
-            index = int(input("Expense number: ")) - 1
 
-            tracker.delete_expense(index)
+            try:
+                index = int(input("Expense number: ")) - 1
+                tracker.delete_expense(index)
+            except ValueError as e:
+                print(f"Error: {e}")
+                continue
+
             tracker.save()
             print("Expense deleted.")
 

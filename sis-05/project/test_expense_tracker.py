@@ -44,6 +44,30 @@ class TestExpenseTracker(unittest.TestCase):
     def test_R1_valid_amount(self):
         self.tracker.add_expense("Lunch", "2500", "Food")
         self.assertEqual(self.tracker.get_total(), 2500)    
+    def test_R2_invalid_indexes(self):
+        self.tracker.add_expense("Lunch", 2500, "Food")
+        self.tracker.add_expense("Bus", 500, "Transport")
 
+        for index in [-1, -2, 2, 99]:
+            with self.subTest(index=index):
+                with self.assertRaises(ValueError):
+                    self.tracker.delete_expense(index)
+
+        self.assertEqual(len(self.tracker.get_expenses()), 2)
+        self.assertEqual(self.tracker.get_total(), 3000)
+
+    def test_R2_empty_tracker(self):
+        with self.assertRaises(ValueError):
+            self.tracker.delete_expense(0)
+
+    def test_R2_valid_index(self):
+        self.tracker.add_expense("Lunch", 2500, "Food")
+        self.tracker.add_expense("Bus", 500, "Transport")
+
+        self.tracker.delete_expense(1)
+
+        self.assertEqual(len(self.tracker.get_expenses()), 1)
+        self.assertEqual(self.tracker.get_total(), 2500)
+        
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,73 @@
+﻿diff --git a/sis-05/project/expense_tracker.py b/sis-05/project/expense_tracker.py
+index a3843ce..8037cde 100644
+--- a/sis-05/project/expense_tracker.py
++++ b/sis-05/project/expense_tracker.py
+@@ -27,6 +27,12 @@ class ExpenseTracker:
+         self.expenses.append(expense)
+ 
+     def delete_expense(self, index):
++        if type(index) is not int:
++            raise ValueError("Index must be an integer.")
++
++        if index < 0 or index >= len(self.expenses):
++            raise ValueError("Invalid expense index.")
++
+         self.expenses.pop(index)
+ 
+     def get_expenses(self):
+diff --git a/sis-05/project/main.py b/sis-05/project/main.py
+index f0b74b4..f8a4a31 100644
+--- a/sis-05/project/main.py
++++ b/sis-05/project/main.py
+@@ -47,9 +47,14 @@ def main():
+ 
+         elif choice == "3":
+             show_expenses(tracker.get_expenses())
+-            index = int(input("Expense number: ")) - 1
+ 
+-            tracker.delete_expense(index)
++            try:
++                index = int(input("Expense number: ")) - 1
++                tracker.delete_expense(index)
++            except ValueError as e:
++                print(f"Error: {e}")
++                continue
++
+             tracker.save()
+             print("Expense deleted.")
+ 
+diff --git a/sis-05/project/test_expense_tracker.py b/sis-05/project/test_expense_tracker.py
+index c1028e1..9696433 100644
+--- a/sis-05/project/test_expense_tracker.py
++++ b/sis-05/project/test_expense_tracker.py
+@@ -44,6 +44,30 @@ class TestExpenseTracker(unittest.TestCase):
+     def test_R1_valid_amount(self):
+         self.tracker.add_expense("Lunch", "2500", "Food")
+         self.assertEqual(self.tracker.get_total(), 2500)    
++    def test_R2_invalid_indexes(self):
++        self.tracker.add_expense("Lunch", 2500, "Food")
++        self.tracker.add_expense("Bus", 500, "Transport")
++
++        for index in [-1, -2, 2, 99]:
++            with self.subTest(index=index):
++                with self.assertRaises(ValueError):
++                    self.tracker.delete_expense(index)
++
++        self.assertEqual(len(self.tracker.get_expenses()), 2)
++        self.assertEqual(self.tracker.get_total(), 3000)
+ 
++    def test_R2_empty_tracker(self):
++        with self.assertRaises(ValueError):
++            self.tracker.delete_expense(0)
++
++    def test_R2_valid_index(self):
++        self.tracker.add_expense("Lunch", 2500, "Food")
++        self.tracker.add_expense("Bus", 500, "Transport")
++
++        self.tracker.delete_expense(1)
++
++        self.assertEqual(len(self.tracker.get_expenses()), 1)
++        self.assertEqual(self.tracker.get_total(), 2500)
++        
+ if __name__ == "__main__":
+     unittest.main()

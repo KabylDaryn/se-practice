@@ -27,6 +27,12 @@ class ExpenseTracker:
         self.expenses.append(expense)
 
     def delete_expense(self, index):
+        if type(index) is not int:
+            raise ValueError("Index must be an integer.")
+
+        if index < 0 or index >= len(self.expenses):
+            raise ValueError("Invalid expense index.")
+
         self.expenses.pop(index)
 
     def get_expenses(self):

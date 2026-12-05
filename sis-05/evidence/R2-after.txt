@@ -1,0 +1,14 @@
+test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) ... ok
+test_R1_valid_amount (test_expense_tracker.TestExpenseTracker.test_R1_valid_amount) ... ok
+test_R2_empty_tracker (test_expense_tracker.TestExpenseTracker.test_R2_empty_tracker) ... ok
+test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) ... ok
+test_R2_valid_index (test_expense_tracker.TestExpenseTracker.test_R2_valid_index) ... ok
+test_add_expense (test_expense_tracker.TestExpenseTracker.test_add_expense) ... ok
+test_delete_expense (test_expense_tracker.TestExpenseTracker.test_delete_expense) ... ok
+test_filter_by_category (test_expense_tracker.TestExpenseTracker.test_filter_by_category) ... ok
+test_total_expenses (test_expense_tracker.TestExpenseTracker.test_total_expenses) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

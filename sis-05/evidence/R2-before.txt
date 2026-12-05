@@ -1,0 +1,85 @@
+test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) ... ok
+test_R1_valid_amount (test_expense_tracker.TestExpenseTracker.test_R1_valid_amount) ... ok
+test_R2_empty_tracker (test_expense_tracker.TestExpenseTracker.test_R2_empty_tracker) ... ERROR
+test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) ... 
+  test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=-1) ... FAIL
+  test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=-2) ... ERROR
+  test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=2) ... ERROR
+  test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=99) ... ERROR
+test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) ... FAIL
+test_R2_valid_index (test_expense_tracker.TestExpenseTracker.test_R2_valid_index) ... ok
+test_add_expense (test_expense_tracker.TestExpenseTracker.test_add_expense) ... ok
+test_delete_expense (test_expense_tracker.TestExpenseTracker.test_delete_expense) ... ok
+test_filter_by_category (test_expense_tracker.TestExpenseTracker.test_filter_by_category) ... ok
+test_total_expenses (test_expense_tracker.TestExpenseTracker.test_total_expenses) ... ok
+
+======================================================================
+ERROR: test_R2_empty_tracker (test_expense_tracker.TestExpenseTracker.test_R2_empty_tracker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 61, in test_R2_empty_tracker
+    self.tracker.delete_expense(0)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\expense_tracker.py", line 30, in delete_expense
+    self.expenses.pop(index)
+    ~~~~~~~~~~~~~~~~~^^^^^^^
+IndexError: pop from empty list
+
+======================================================================
+ERROR: test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=-2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 54, in test_R2_invalid_indexes
+    self.tracker.delete_expense(index)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\expense_tracker.py", line 30, in delete_expense
+    self.expenses.pop(index)
+    ~~~~~~~~~~~~~~~~~^^^^^^^
+IndexError: pop index out of range
+
+======================================================================
+ERROR: test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 54, in test_R2_invalid_indexes
+    self.tracker.delete_expense(index)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\expense_tracker.py", line 30, in delete_expense
+    self.expenses.pop(index)
+    ~~~~~~~~~~~~~~~~~^^^^^^^
+IndexError: pop index out of range
+
+======================================================================
+ERROR: test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=99)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 54, in test_R2_invalid_indexes
+    self.tracker.delete_expense(index)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\expense_tracker.py", line 30, in delete_expense
+    self.expenses.pop(index)
+    ~~~~~~~~~~~~~~~~~^^^^^^^
+IndexError: pop index out of range
+
+======================================================================
+FAIL: test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 53, in test_R2_invalid_indexes
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 56, in test_R2_invalid_indexes
+    self.assertEqual(len(self.tracker.get_expenses()), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.012s
+
+FAILED (failures=2, errors=4)

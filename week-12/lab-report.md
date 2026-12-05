@@ -439,25 +439,39 @@ Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | 31 | 5 |
+| Implementation | 8 | 10 |
+| Debugging | 1 | 8 |
+| Testing | 8 | 26 |
+
+Total estimated time:
+- Code-based: 48 minutes.
+- Low-code: 49 minutes.
+
+The phase durations were estimated retrospectively using
+Git commit timestamps, screenshot timestamps, terminal
+output and conversation history.
+
+A stopwatch was not used, so these values are approximate
+rather than precise measurements.
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | | |
-| Unresolved defects (a number) | | |
+| Acceptance tests passed (`N/8`, as in §6) | 8/8 | 8/8 |
+| Unresolved defects (a number) | 0 | 0 |
+
+No unresolved functional defects were observed in the
+eight acceptance cases. Security findings are discussed
+separately in Section 8.
 
 ### 7.3 Review, export and version control
-
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | | |
-| How it is exported | | |
-| How it is version-controlled | | |
+| How a change is reviewed | Git diff, source code inspection and automated Vitest tests. | Manual inspection of cell formulas, validation rules and calculated results. |
+| How it is exported | Source files in app/ and a production build generated with npm run build. | Downloaded as lowcode/smart-campus.xlsx. |
+| How it is version-controlled | Git commits with readable source-code differences. | Google Sheets version history and exported XLSX snapshots stored in Git. |
 
 ### 7.4 Measured or impression
 
@@ -465,8 +479,8 @@ Whole minutes, timed as you went.
 
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
+| Both implementations passed all eight common acceptance tests, and the code-based implementation passed 70 automated tests in total. | measured |
+| Google Sheets appeared easier to configure initially, but debugging incorrect cell references and time formats made the implementation less straightforward than expected. | impression |
 
 ---
 
@@ -476,14 +490,28 @@ Whole minutes, timed as you went.
 
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | | | | |
-| Permissions and public sharing | | | | |
-| Secrets | | | | |
-| Connector access | | | | |
-| Dependency and platform updates (SCA) | | | | |
-| Safe manual runtime checks (DAST) | | | | |
+| Input validation and output handling | Tested invalid duration values and inspected how results are displayed. | ok | ok | Both implementations rejected invalid input. React displays messages as text, and Google Sheets uses formula-based output. |
+| Permissions and public sharing | Inspected local application access and Google Sheets sharing settings. | n/a | ok | Code-based application runs locally and has no deployed authentication system. Google Sheets general access is Restricted. |
+| Secrets | Inspected source files, environment files and spreadsheet configuration. | ok | ok | No matching secret-related strings or environment files were found in the checked code locations. No API keys are required by the spreadsheet formulas. |
+| Connector access | Inspected network calls and external data connections. | n/a | n/a | The code uses local fictional booking data. Google Sheets uses local cell formulas without external connectors. |
+| Dependency and platform updates (SCA) | Ran npm audit and reviewed platform maintenance responsibilities. | issue | n/a | npm audit reported vulnerable dependencies, including esbuild and tinypool. Evidence: evidence/npm-audit.txt. Google maintains the hosted Sheets platform; its internal dependencies were not audited. |
+| Safe manual runtime checks (DAST) | Entered abc, -5 and an HTML injection test string into the duration field of both builds. | ok | ok | Both returned invalid_time without executing injected content or crashing. |
 
-**Only my own builds and my own account were tested:** yes / no
+**Only my own builds and my own account were tested:** yes
+
+The code-based application has known dependency
+vulnerabilities. Some proposed fixes require breaking
+upgrades to Vite or Vitest.
+
+I did not apply forced dependency updates because they
+could affect compatibility with the existing project.
+
+The low-code implementation reduces direct dependency
+management, but platform security is not independently
+verified. Sharing permissions and formula integrity
+remain the responsibility of the spreadsheet owner.
+
+No third-party services were scanned.
 
 ---
 
@@ -496,26 +524,80 @@ implementation + debugging from §7.1, in minutes.
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | | | |
-| Build and repair time | | | |
-| Customization | | | |
-| Security controls | | | |
-| Versioning / portability | | | |
-| Ongoing cost | | | |
+| Functional tests | 8/8 | 8/8 | Section 6: identical acceptance tests. |
+| Build and repair time | 9 minutes | 18 minutes | Section 7.1: 8 + 1 and 10 + 8 minutes. Retrospective estimates. |
+| Customization | High | Limited by spreadsheet controls | React components and CSS compared with Google Sheets cells and formulas. |
+| Security controls | Explicit input validation; dependency vulnerabilities remain | Formula validation and restricted sharing; platform security managed externally | Section 8 and evidence/npm-audit.txt. |
+| Versioning / portability | Git source history and reproducible npm setup | Google Sheets version history and XLSX export | Repository commits and lowcode/smart-campus.xlsx. |
+| Ongoing cost | No paid services used for local development | Free Google Sheets account | Neither implementation required a paid subscription. |
 
 ### 9.2 The comparison prompt and the answer
 
 What you sent, exactly (the deck's prompt, then what you attached or pasted):
 
 ```text
-(paste here)
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+# **AI Comparison — Code-Based vs Low-Code**
+
+## **1. Comparative assessment**
+
+Both implementations follow the same Smart Campus availability contract, use fictional booking data, and passed all eight common acceptance tests. However, passing these tests demonstrates correctness only within the tested scenarios, not complete functional equivalence or production readiness.
+
+| Criterion          | Code-Based (React + TypeScript)                                                                       | Low-Code (Google Sheets)                                                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Correctness        | 8/8 acceptance tests passed. 70 automated tests passed in total.                                      | 8/8 acceptance tests passed through manual testing.                                                                              |
+| Maintainability    | Booking rules, validation, presentation and tests are separated. Changes can be reviewed through Git. | Formulas are accessible but become harder to maintain as business rules grow. Incorrect cell references can introduce defects.   |
+| Portability        | Source code can be transferred and rebuilt in a compatible Node.js environment.                       | XLSX export is available, but formula compatibility with other spreadsheet platforms is not guaranteed.                          |
+| Cost               | No paid services were required for local development.                                                 | A free Google account was sufficient for the prototype.                                                                          |
+| Development effort | Approximately 48 minutes in total, including 9 minutes for implementation and debugging.              | Approximately 49 minutes in total, including 18 minutes for implementation and debugging.                                        |
+| Testing            | Automated, repeatable tests using Vitest.                                                             | Manual testing requires changing input cells and inspecting results.                                                             |
+| Security           | Explicit input validation exists, but npm audit identified vulnerable dependencies.                   | Formula-based validation exists, but sharing permissions, formula integrity and platform security require separate verification. |
+| Scalability        | More suitable for extending the application with additional rooms, interfaces and business rules.     | Suitable for a small prototype. Larger configurations could become difficult to manage.                                          |
+
+The time figures are retrospective estimates, not precise measurements.
+
+## **2. Risks and observable evidence**
+
+| Risk                                      | Implementation | Evidence needed                                                                                                             |
+| ----------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Untested boundary conditions              | Both           | Additional tests covering invalid time formats, fractional durations, midnight boundaries and conflicting validation rules. |
+| Vulnerable dependencies                   | Code-Based     | `npm audit` results, dependency versions and regression tests after remediation.                                            |
+| Unsafe input or output handling           | Both           | Manual runtime tests demonstrating that malformed input is rejected and displayed safely.                                   |
+| Unauthorized access                       | Low-Code       | Google Sheets sharing settings and editor permissions.                                                                      |
+| Accidental modification of business rules | Low-Code       | Protected formula ranges and spreadsheet version history.                                                                   |
+| Export compatibility                      | Low-Code       | Open the exported XLSX in another spreadsheet application and repeat T1–T8.                                                 |
+| Environment compatibility                 | Code-Based     | Successful `npm ci`, automated tests and production build on a clean environment.                                           |
+| Unexpected operating costs                | Both           | Hosting requirements, subscription limits and actual operating expenses.                                                    |
+
+## **3. Unsupported assumptions**
+
+The available evidence does not support the following assumptions:
+
+- Passing all eight acceptance tests means that the implementations contain no defects.
+- Google Sheets is automatically more secure because Google maintains the platform.
+- Exporting an XLSX file guarantees full compatibility with Microsoft Excel.
+- A free prototype will remain free when deployed to a larger organization.
+- The measured development experience proves that code-based development is always faster than low-code development.
+- Finding no secret-related strings in source files proves that the entire project contains no secrets.
+
+## **4. Recommendation**
+
+I recommend the code-based implementation for the long-term development of Smart Campus because it provides better separation of responsibilities, automated regression testing, readable version control and greater customization. However, the identified dependency vulnerabilities should be addressed before production deployment.
+
+The low-code implementation is a reasonable alternative for rapid prototyping and demonstrating simple business rules. Its suitability depends on verified sharing permissions, formula protection and export compatibility.
+
+Both implementations achieved the same acceptance-test results, but the code-based approach provides a stronger foundation for future software evolution.
+
+## **5. Evidence limitations**
+
+The comparison is based on the reported Vitest results, manual Google Sheets testing, Git history, screenshots, XLSX export and npm audit output. Spreadsheet permissions, cross-platform compatibility and manual security test results have not yet been independently confirmed. Neither implementation has been demonstrated to be production-ready.
 ```
+
 
 ### 9.3 Its claims, checked
 
@@ -523,15 +605,30 @@ The answer, unedited:
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| Both implementations passed all eight common acceptance tests. | Checked the Vitest results and manually tested Google Sheets using the same eight test cases. Both passed 8/8. | confirmed |
+| The code-based implementation is more suitable for extending the application with additional rooms and business rules. | Reviewed the separated TypeScript modules, automated tests and Git history. However, a larger system was not implemented or tested. | plausible |
+| A free prototype will remain free when deployed to a larger organization. | Both prototypes were built without paid services, but production hosting costs, subscription limits and organizational requirements were not evaluated. | unsupported |
+
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based 
 
 <!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+
+I recommend the code-based implementation for the future
+development of Smart Campus. Both implementations passed
+all eight acceptance tests, but the code-based solution
+provides automated testing, clearer separation of business
+rules and better version control.
+
+Google Sheets is useful for small prototypes and quick
+demonstrations. However, maintaining complex formulas may
+become difficult as the system grows.
+
+Before production deployment, the identified dependency
+vulnerabilities should be addressed and additional security
+tests should be performed.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -554,3 +651,23 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      took 34 minutes against 6." -->
 
 <!-- Write your reflection below this line -->
+
+his practice helped me understand the differences between
+code-based and low-code development. I initially expected
+Google Sheets to be much faster, but configuring and debugging
+formulas also required effort.
+
+T7 was particularly useful because it verified that a booking
+ending exactly when another booking starts is allowed. Both
+implementations passed this test. T8 also confirmed that the
+existing bookings remained unchanged.
+
+I learned that defining a common contract before implementation
+makes the comparison more objective. AI helped me implement
+the solutions and identify risks, but its claims required
+verification.
+
+The security review showed that passing functional tests does
+not guarantee security. In future projects, I would record
+development time more accurately and review dependencies earlier.
+

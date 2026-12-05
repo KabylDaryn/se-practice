@@ -548,28 +548,40 @@ accurate expense calculations are the core purpose of the project.
 
 | Row | What | yes / no | Evidence |
 | --- | --- | --- | --- |
-| 1a | Tests, one command | | |
-| 1b | Lint or type check | | |
-| 1c | Build or run from a clean copy | | |
-| 1d | Pinned dependencies | | |
-| 2a | README accurate | | |
-| 2b | Reproducible setup | | |
-| 2c | `AGENTS.md` with safe commands and forbidden actions | | |
-| 3a | CI | | |
-| 3b | Logging an agent can read | | |
-| 3c | Security safeguards | | |
-| 3d | Review gate before merge | | |
+| 1a | Tests, one command | yes | python -m unittest -v runs all four baseline tests. |
+| 1b | Lint or type check | no | No dedicated linter or static type checker is configured. |
+| 1c | Build or run from a clean copy | yes | Exported the committed project to a temporary directory using git archive. Tests, syntax check and application startup succeeded. |
+| 1d | Pinned dependencies | yes | The project uses only the Python standard library. No third-party dependencies are required. |
+| 2a | README accurate | yes | The commands documented in project/README.md work as written. |
+| 2b | Reproducible setup | yes | project/README.md explains the Python requirements and commands for running and testing the application. |
+| 2c | `AGENTS.md` with safe commands and forbidden actions | yes | project/AGENTS.md contains all seven required sections and four mandatory restrictions. |
+| 3a | CI | no | git ls-files .github/workflows returned no tracked workflow files. |
+| 3b | Logging an agent can read | yes | Python tracebacks and unittest output provide readable error and test information. |
+| 3c | Security safeguards | no | Input validation is incomplete, and no automated secret scanning or dependency audit is configured. |
+| 3d | Review gate before merge | no | AGENTS.md does not explicitly require human approval before merging. Repository branch protection was not verified. |
 
 ### 7.2 The level and the missing evidence
 
-**Level:** (0, 1, 2 or 3 — by the 80% rule)
+**Level:** 0
+
+Level 1: 3/4 (75%)
+Level 2: 3/3 (100%)
+Level 3: 1/4 (25%)
+
+The project does not reach Level 1 because only 75% of
+its requirements are satisfied. The required threshold
+is at least 80%.
+
+Although all Level 2 requirements are satisfied, Level 2
+cannot be reached until Level 1 is completed.
 
 **Missing evidence for the next level:**
 
-<!-- Name the rows and what would have to exist. -->
--
+- Row 1b: A configured lint or static type-checking tool
+  with a documented command and successful execution.
 
 ---
+
 
 ## 8. Task 7 — two mitigations and verification
 

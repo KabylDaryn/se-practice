@@ -131,25 +131,77 @@ Where each topic is in the file (the heading, or the line).
 
 ### 4.1 The maintainability problem
 
-<!-- One problem: the file and lines, and why it makes the code harder to change. Write below this line -->
+<!-- One problem: the file and lines, and why it makes the code harder to change. Write below this line -->The main() function in `project/main.py` starts at line 18
+and uses an if/elif chain at lines 33–60 to handle six menu
+options.
+
+Adding new features would require modifying the same function
+and its menu-handling logic. This could make the application
+harder to maintain as it grows.
 
 ### 4.2 The pattern I evaluated
 
 <!-- Strategy, Adapter, or another you can name; what it would change for this problem. Write below this line -->
+I evaluated the Strategy Pattern.
+
+Each menu operation could be moved into a separate handler.
+The application would select the appropriate handler based
+on the user's input.
+
+This approach could make future features easier to add
+and reduce the size of the main function.
 
 ### 4.3 My decision, before and after
 
-**Decision:** applied / not warranted
+**Decision:** not warranted
 
 <!-- Why, and the structure before and after (functions, modules, or a diagram in a code block). Write below this line -->
+I decided not to apply the Strategy Pattern because the project
+is small and currently has only six menu options. The business
+logic is already separated from the user interface.
+
+Adding more abstractions would increase complexity without
+providing a significant benefit.
+
+Before:
+- main.py — CLI menu and user interaction.
+- expense_tracker.py — business logic and JSON persistence.
+- test_expense_tracker.py — automated tests.
+
+After:
+- The original structure remains unchanged.
+- No additional classes or dependencies were introduced.
+- No functional code was modified.
+
+The pattern may become useful if the application grows.
 
 ### 4.4 The acceptance criteria still hold
 
 The real output of the same checks, run after the decision:
 
 ```text
-(paste here)
+test_add_expense (test_expense_tracker.TestExpenseTracker.test_add_expense) ... ok
+test_delete_expense (test_expense_tracker.TestExpenseTracker.test_delete_expense) ... ok
+test_filter_by_category (test_expense_tracker.TestExpenseTracker.test_filter_by_category) ... ok
+test_total_expenses (test_expense_tracker.TestExpenseTracker.test_total_expenses) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
 ```
+
+The syntax check (python -m compileall -q .) completed
+without errors. The application also started successfully
+and displayed all six menu options.
+
+All acceptance criteria AC1–AC5 still hold.
+
+Evidence: `evidence/pattern-tests.txt`.
+
+No functional code was changed because the pattern was
+considered not warranted.
+
 
 ---
 

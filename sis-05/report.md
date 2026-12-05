@@ -583,42 +583,415 @@ cannot be reached until Level 1 is completed.
 ---
 
 
+
 ## 8. Task 7 — two mitigations and verification
 
 ### 8.1 The first mitigation
 
-**Risk:** R?
+**Risk:** R1
 
 **What I changed, and what I rejected from the assistant's proposal:**
+
+I added amount validation to the add_expense() method.
+The method now accepts only positive and finite numeric
+amounts. Invalid values raise ValueError.
+
+I also added exception handling to the CLI so that invalid
+input does not terminate the application.
+
+I used Python's standard math module instead of introducing
+additional dependencies. No major architectural changes
+were needed. I did not reject the core validation proposal.
+
+I inspected the changes using git diff before committing.
+
+Commit: 94f41c3
 
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
-(paste here)
+test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) ... 
+  test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount=-500) ... FAIL
+  test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount=0) ... FAIL
+  test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='nan') ... FAIL
+  test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='inf') ... FAIL
+  test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='-inf') ... FAIL
+test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) ... FAIL
+test_R1_valid_amount (test_expense_tracker.TestExpenseTracker.test_R1_valid_amount) ... ok
+test_add_expense (test_expense_tracker.TestExpenseTracker.test_add_expense) ... ok
+test_delete_expense (test_expense_tracker.TestExpenseTracker.test_delete_expense) ... ok
+test_filter_by_category (test_expense_tracker.TestExpenseTracker.test_filter_by_category) ... ok
+test_total_expenses (test_expense_tracker.TestExpenseTracker.test_total_expenses) ... ok
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount=-500)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 37, in test_R1_invalid_amounts
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 37, in test_R1_invalid_amounts
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='nan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 37, in test_R1_invalid_amounts
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='inf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 37, in test_R1_invalid_amounts
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='-inf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 37, in test_R1_invalid_amounts
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 42, in test_R1_invalid_amounts
+    self.assertEqual(self.tracker.get_expenses(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'name': 'Invalid', 'amount': -500.0, 'ca[237 chars]od'}] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+{'name': 'Invalid', 'amount': -500.0, 'category': 'Food'}
+
++ []
+- [{'amount': -500.0, 'category': 'Food', 'name': 'Invalid'},
+-  {'amount': 0.0, 'category': 'Food', 'name': 'Invalid'},
+-  {'amount': nan, 'category': 'Food', 'name': 'Invalid'},
+-  {'amount': inf, 'category': 'Food', 'name': 'Invalid'},
+-  {'amount': -inf, 'category': 'Food', 'name': 'Invalid'}]
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+FAILED (failures=6)
+
 ```
+
+Before the mitigation, five invalid amount subtests failed.
+The final assertion also failed because invalid expenses
+were added to the list.
+
+After the mitigation, all six tests passed.
+
+Evidence:
+- evidence/R1-before.txt
+- evidence/R1-after.txt
 
 The diff (`git diff`):
 
-```text
-(paste here)
+```diff
+diff --git a/sis-05/project/expense_tracker.py b/sis-05/project/expense_tracker.py
+index 61f2213..a3843ce 100644
+--- a/sis-05/project/expense_tracker.py
++++ b/sis-05/project/expense_tracker.py
+@@ -1,4 +1,4 @@
+-
++import math
+ import json
+ from pathlib import Path
+ 
+@@ -8,11 +8,22 @@ class ExpenseTracker:
+         self.expenses = []
+ 
+     def add_expense(self, name, amount, category):
++        try:
++            amount = float(amount)
++        except (ValueError, TypeError, OverflowError):
++            raise ValueError("Amount must be a valid number.")
++
++        if not math.isfinite(amount) or amount <= 0:
++            raise ValueError(
++                "Amount must be positive and finite."
++            )
++
+         expense = {
+             "name": name,
+-            "amount": float(amount),
++            "amount": amount,
+             "category": category
+         }
++
+         self.expenses.append(expense)
+ 
+     def delete_expense(self, index):
+diff --git a/sis-05/project/main.py b/sis-05/project/main.py
+index 8d41cde..f0b74b4 100644
+--- a/sis-05/project/main.py
++++ b/sis-05/project/main.py
+@@ -35,9 +35,12 @@ def main():
+             amount = input("Amount: ")
+             category = input("Category: ")
+ 
+-            tracker.add_expense(name, amount, category)
+-            tracker.save()
+-            print("Expense added.")
++            try:
++                tracker.add_expense(name, amount, category)
++                tracker.save()
++                print("Expense added.")
++            except ValueError as e:
++                print(f"Error: {e}")
+ 
+         elif choice == "2":
+             show_expenses(tracker.get_expenses())
+diff --git a/sis-05/project/test_expense_tracker.py b/sis-05/project/test_expense_tracker.py
+index 033da85..c1028e1 100644
+--- a/sis-05/project/test_expense_tracker.py
++++ b/sis-05/project/test_expense_tracker.py
+@@ -31,7 +31,19 @@ class TestExpenseTracker(unittest.TestCase):
+         self.tracker.delete_expense(0)
+ 
+         self.assertEqual(len(self.tracker.get_expenses()), 0)
+-
++    def test_R1_invalid_amounts(self):
++        for amount in [-500, 0, "abc", "nan", "inf", "-inf"]:
++            with self.subTest(amount=amount):
++                with self.assertRaises(ValueError):
++                    self.tracker.add_expense(
++                        "Invalid", amount, "Food"
++                    )
++
++        self.assertEqual(self.tracker.get_expenses(), [])
++
++    def test_R1_valid_amount(self):
++        self.tracker.add_expense("Lunch", "2500", "Food")
++        self.assertEqual(self.tracker.get_total(), 2500)    
+ 
+ if __name__ == "__main__":
+     unittest.main()
+
 ```
 
 ### 8.2 The second mitigation
 
-**Risk:** R?
+**Risk:** R2
 
 **What I changed, and what I rejected from the assistant's proposal:**
+
+I added index type and bounds validation to delete_expense().
+
+Negative indexes, non-integer indexes and indexes outside
+the list now raise ValueError before any expense is removed.
+
+I also added exception handling to the CLI. Invalid deletion
+requests return the user to the menu without saving changes.
+
+I kept the original list-based storage and deletion method.
+I did not reject the core validation proposal or introduce
+unnecessary architectural changes.
+
+I inspected the changes using git diff before committing.
+
+Commit: 2564109
 
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
-(paste here)
+test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) ... ok
+test_R1_valid_amount (test_expense_tracker.TestExpenseTracker.test_R1_valid_amount) ... ok
+test_R2_empty_tracker (test_expense_tracker.TestExpenseTracker.test_R2_empty_tracker) ... ERROR
+test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) ... 
+  test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=-1) ... FAIL
+  test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=-2) ... ERROR
+  test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=2) ... ERROR
+  test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=99) ... ERROR
+test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) ... FAIL
+test_R2_valid_index (test_expense_tracker.TestExpenseTracker.test_R2_valid_index) ... ok
+test_add_expense (test_expense_tracker.TestExpenseTracker.test_add_expense) ... ok
+test_delete_expense (test_expense_tracker.TestExpenseTracker.test_delete_expense) ... ok
+test_filter_by_category (test_expense_tracker.TestExpenseTracker.test_filter_by_category) ... ok
+test_total_expenses (test_expense_tracker.TestExpenseTracker.test_total_expenses) ... ok
+
+======================================================================
+ERROR: test_R2_empty_tracker (test_expense_tracker.TestExpenseTracker.test_R2_empty_tracker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 61, in test_R2_empty_tracker
+    self.tracker.delete_expense(0)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\expense_tracker.py", line 30, in delete_expense
+    self.expenses.pop(index)
+    ~~~~~~~~~~~~~~~~~^^^^^^^
+IndexError: pop from empty list
+
+======================================================================
+ERROR: test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=-2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 54, in test_R2_invalid_indexes
+    self.tracker.delete_expense(index)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\expense_tracker.py", line 30, in delete_expense
+    self.expenses.pop(index)
+    ~~~~~~~~~~~~~~~~~^^^^^^^
+IndexError: pop index out of range
+
+======================================================================
+ERROR: test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 54, in test_R2_invalid_indexes
+    self.tracker.delete_expense(index)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\expense_tracker.py", line 30, in delete_expense
+    self.expenses.pop(index)
+    ~~~~~~~~~~~~~~~~~^^^^^^^
+IndexError: pop index out of range
+
+======================================================================
+ERROR: test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=99)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 54, in test_R2_invalid_indexes
+    self.tracker.delete_expense(index)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\expense_tracker.py", line 30, in delete_expense
+    self.expenses.pop(index)
+    ~~~~~~~~~~~~~~~~~^^^^^^^
+IndexError: pop index out of range
+
+======================================================================
+FAIL: test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) (index=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 53, in test_R2_invalid_indexes
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 56, in test_R2_invalid_indexes
+    self.assertEqual(len(self.tracker.get_expenses()), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.012s
+
+FAILED (failures=2, errors=4)
+
 ```
+
+Before the mitigation, the test suite reported two failures
+and four errors.
+
+The negative index removed an existing expense, and invalid
+indexes raised IndexError instead of the expected ValueError.
+
+After the mitigation, all nine tests passed.
+
+Evidence:
+- evidence/R2-before.txt
+- evidence/R2-after.txt
 
 The diff (`git diff`):
 
-```text
-(paste here)
+```diff
+diff --git a/sis-05/project/expense_tracker.py b/sis-05/project/expense_tracker.py
+index a3843ce..8037cde 100644
+--- a/sis-05/project/expense_tracker.py
++++ b/sis-05/project/expense_tracker.py
+@@ -27,6 +27,12 @@ class ExpenseTracker:
+         self.expenses.append(expense)
+ 
+     def delete_expense(self, index):
++        if type(index) is not int:
++            raise ValueError("Index must be an integer.")
++
++        if index < 0 or index >= len(self.expenses):
++            raise ValueError("Invalid expense index.")
++
+         self.expenses.pop(index)
+ 
+     def get_expenses(self):
+diff --git a/sis-05/project/main.py b/sis-05/project/main.py
+index f0b74b4..f8a4a31 100644
+--- a/sis-05/project/main.py
++++ b/sis-05/project/main.py
+@@ -47,9 +47,14 @@ def main():
+ 
+         elif choice == "3":
+             show_expenses(tracker.get_expenses())
+-            index = int(input("Expense number: ")) - 1
+ 
+-            tracker.delete_expense(index)
++            try:
++                index = int(input("Expense number: ")) - 1
++                tracker.delete_expense(index)
++            except ValueError as e:
++                print(f"Error: {e}")
++                continue
++
+             tracker.save()
+             print("Expense deleted.")
+ 
+diff --git a/sis-05/project/test_expense_tracker.py b/sis-05/project/test_expense_tracker.py
+index c1028e1..9696433 100644
+--- a/sis-05/project/test_expense_tracker.py
++++ b/sis-05/project/test_expense_tracker.py
+@@ -44,6 +44,30 @@ class TestExpenseTracker(unittest.TestCase):
+     def test_R1_valid_amount(self):
+         self.tracker.add_expense("Lunch", "2500", "Food")
+         self.assertEqual(self.tracker.get_total(), 2500)    
++    def test_R2_invalid_indexes(self):
++        self.tracker.add_expense("Lunch", 2500, "Food")
++        self.tracker.add_expense("Bus", 500, "Transport")
++
++        for index in [-1, -2, 2, 99]:
++            with self.subTest(index=index):
++                with self.assertRaises(ValueError):
++                    self.tracker.delete_expense(index)
++
++        self.assertEqual(len(self.tracker.get_expenses()), 2)
++        self.assertEqual(self.tracker.get_total(), 3000)
+ 
++    def test_R2_empty_tracker(self):
++        with self.assertRaises(ValueError):
++            self.tracker.delete_expense(0)
++
++    def test_R2_valid_index(self):
++        self.tracker.add_expense("Lunch", 2500, "Food")
++        self.tracker.add_expense("Bus", 500, "Transport")
++
++        self.tracker.delete_expense(1)
++
++        self.assertEqual(len(self.tracker.get_expenses()), 1)
++        self.assertEqual(self.tracker.get_total(), 2500)
++        
+ if __name__ == "__main__":
+     unittest.main()
+
 ```
 
 ### 8.3 The final checks
@@ -626,23 +999,85 @@ The diff (`git diff`):
 The real output of the final test run (and any other check you ran):
 
 ```text
-(paste here)
+test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) ... ok
+test_R1_valid_amount (test_expense_tracker.TestExpenseTracker.test_R1_valid_amount) ... ok
+test_R2_empty_tracker (test_expense_tracker.TestExpenseTracker.test_R2_empty_tracker) ... ok
+test_R2_invalid_indexes (test_expense_tracker.TestExpenseTracker.test_R2_invalid_indexes) ... ok
+test_R2_valid_index (test_expense_tracker.TestExpenseTracker.test_R2_valid_index) ... ok
+test_add_expense (test_expense_tracker.TestExpenseTracker.test_add_expense) ... ok
+test_delete_expense (test_expense_tracker.TestExpenseTracker.test_delete_expense) ... ok
+test_filter_by_category (test_expense_tracker.TestExpenseTracker.test_filter_by_category) ... ok
+test_total_expenses (test_expense_tracker.TestExpenseTracker.test_total_expenses) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
 ```
+
+The Python syntax check completed without errors:
+
+    python -m compileall -q .
+
+I also performed manual CLI verification:
+
+- Negative expense amount: rejected.
+- Deletion index 0: rejected.
+- Deletion index 99: rejected.
+- Non-numeric deletion input abc: rejected.
+- The existing expense remained visible during subsequent
+  deletion attempts.
+- The application returned to its menu after invalid input.
+- Exit option: worked successfully.
+
+All five original acceptance criteria still hold.
 
 Tests and checks I did not run, and why:
 
-<!-- Write below this line. "None" only if it is true. -->
+- Dedicated lint and static type checks because no such
+  tools are configured.
+- Automated CLI integration tests. CLI behaviour was
+  checked manually.
+- Automated JSON persistence and recovery tests because
+  storage-related risks were outside the two selected
+  mitigations.
+- Interrupted-write and power-failure simulations because
+  atomic file saving was not implemented.
+- CI execution because no tracked CI workflow exists.
+- Performance and load testing because the project is a
+  small local application.
 
 ### 8.4 Updated scores and what remains
 
 | ID | L before | I before | Score before | L after | I after | Score after | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | |
-| | | | | | | | |
+| R1 | 3 | 3 | 9 | 1 | 3 | 3 | R1 regression tests failed before the fix and passed afterward. Manual CLI verification confirmed negative amount rejection. |
+| R2 | 3 | 3 | 9 | 1 | 3 | 3 | R2 regression tests failed before the fix. All nine tests passed afterward. Invalid CLI indexes were rejected. |
 
 **Remaining limitations and trade-offs:**
 
-<!-- Write below this line -->
+The probability of R1 and R2 has decreased because input
+validation and regression tests are now implemented.
+
+The potential impact remains serious if these safeguards
+are bypassed or regress in future changes.
+
+R3 remains a confirmed risk with a score of 6 because
+corrupted JSON files are not handled.
+
+R4 remains plausible with a score of 6 because files are
+still overwritten directly.
+
+R5 remains plausible with a score of 3.
+
+R6 remains a confirmed risk with a conservative score of 6.
+Although regression coverage has improved, JSON persistence
+and automated CLI behaviour are still not covered.
+
+R7 remains confirmed with a score of 4 because automated
+CI quality gates are not configured.
+
+No additional dependencies were introduced.
 
 ---
 
@@ -652,24 +1087,44 @@ Tests and checks I did not run, and why:
 
 | Safeguard | For this project |
 | --- | --- |
-| The task | |
-| Isolation (branch or worktree) | |
-| Allowed files | |
-| Commands | |
-| Time limit | |
-| Prohibited operations | |
-| Required artifacts | |
-| Human approval, failure and rollback | |
+| The task | Investigate and mitigate R3 by adding safe JSON loading and recovery tests without changing unrelated functionality. |
+| Isolation (branch or worktree) | Use a separate branch named sis-05-agent-r3 or an isolated Git worktree. Never modify main directly. |
+| Allowed files | project/expense_tracker.py, project/test_expense_tracker.py, project/README.md and evidence files related to the task. |
+| Commands | python -m unittest -v, python -m compileall -q ., git status --short and git diff. Persistence tests must use temporary files. |
+| Time limit | Maximum 30 minutes. Stop and report incomplete work if the limit is reached. |
+| Prohibited operations | No secrets, production deployments, destructive commands, unreviewed dependency changes, external network requests, real expense data modification or changes outside the approved files. |
+| Required artifacts | Change summary, reviewed diff, failing and passing test logs, syntax-check result and updated risk notes. |
+| Human approval, failure and rollback | The developer must review every change and test result before approving a merge. If checks fail, stop and report the failure. Reject the isolated changes or revert the reviewed commit if necessary. |
+
 
 ### 9.2 Release decision
 
-**Decision:** GO / CONDITIONAL / NO-GO
+**Decision:** CONDITIONAL 
 
 <!-- Keep one word above. GO is not allowed while any confirmed risk still scores 6 or more.
      Then 80-150 words: the test evidence, the register, the readiness level. Name at least two
      risk IDs. -->
 
 <!-- Write your justification below this line -->
+The Expense Tracker is suitable for limited local use with
+non-sensitive sample data. All nine automated tests pass,
+the syntax check succeeds, and manual CLI verification
+confirms that invalid amounts and deletion indexes are
+rejected.
+
+R1 and R2 were reduced from 9 to 3 through validation and
+regression testing. However, R3 remains confirmed at 6
+because corrupted JSON can prevent normal startup.
+R6 also remains at 6 because persistence and automated
+CLI tests are incomplete.
+
+The readiness audit resulted in Level 0 because no lint
+or static type check is configured.
+
+The developer must maintain backups of expense data,
+review all proposed changes and run the existing checks.
+Unrestricted release requires further persistence testing
+and safer JSON handling.
 
 ---
 

@@ -1,0 +1,45 @@
+
+import json
+from pathlib import Path
+
+
+class ExpenseTracker:
+    def __init__(self):
+        self.expenses = []
+
+    def add_expense(self, name, amount, category):
+        expense = {
+            "name": name,
+            "amount": float(amount),
+            "category": category
+        }
+        self.expenses.append(expense)
+
+    def delete_expense(self, index):
+        self.expenses.pop(index)
+
+    def get_expenses(self):
+        return self.expenses
+
+    def get_total(self):
+        return sum(item["amount"] for item in self.expenses)
+
+    def filter_by_category(self, category):
+        return [
+            item for item in self.expenses
+            if item["category"].lower() == category.lower()
+        ]
+
+    def save(self, filename="expenses.json"):
+        Path(filename).write_text(
+            json.dumps(self.expenses, indent=4),
+            encoding="utf-8"
+        )
+
+    def load(self, filename="expenses.json"):
+        path = Path(filename)
+
+        if path.exists():
+            self.expenses = json.loads(
+                path.read_text(encoding="utf-8")
+            )

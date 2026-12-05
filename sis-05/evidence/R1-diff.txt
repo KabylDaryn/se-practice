@@ -1,0 +1,79 @@
+﻿diff --git a/sis-05/project/expense_tracker.py b/sis-05/project/expense_tracker.py
+index 61f2213..a3843ce 100644
+--- a/sis-05/project/expense_tracker.py
++++ b/sis-05/project/expense_tracker.py
+@@ -1,4 +1,4 @@
+-
++import math
+ import json
+ from pathlib import Path
+ 
+@@ -8,11 +8,22 @@ class ExpenseTracker:
+         self.expenses = []
+ 
+     def add_expense(self, name, amount, category):
++        try:
++            amount = float(amount)
++        except (ValueError, TypeError, OverflowError):
++            raise ValueError("Amount must be a valid number.")
++
++        if not math.isfinite(amount) or amount <= 0:
++            raise ValueError(
++                "Amount must be positive and finite."
++            )
++
+         expense = {
+             "name": name,
+-            "amount": float(amount),
++            "amount": amount,
+             "category": category
+         }
++
+         self.expenses.append(expense)
+ 
+     def delete_expense(self, index):
+diff --git a/sis-05/project/main.py b/sis-05/project/main.py
+index 8d41cde..f0b74b4 100644
+--- a/sis-05/project/main.py
++++ b/sis-05/project/main.py
+@@ -35,9 +35,12 @@ def main():
+             amount = input("Amount: ")
+             category = input("Category: ")
+ 
+-            tracker.add_expense(name, amount, category)
+-            tracker.save()
+-            print("Expense added.")
++            try:
++                tracker.add_expense(name, amount, category)
++                tracker.save()
++                print("Expense added.")
++            except ValueError as e:
++                print(f"Error: {e}")
+ 
+         elif choice == "2":
+             show_expenses(tracker.get_expenses())
+diff --git a/sis-05/project/test_expense_tracker.py b/sis-05/project/test_expense_tracker.py
+index 033da85..c1028e1 100644
+--- a/sis-05/project/test_expense_tracker.py
++++ b/sis-05/project/test_expense_tracker.py
+@@ -31,7 +31,19 @@ class TestExpenseTracker(unittest.TestCase):
+         self.tracker.delete_expense(0)
+ 
+         self.assertEqual(len(self.tracker.get_expenses()), 0)
+-
++    def test_R1_invalid_amounts(self):
++        for amount in [-500, 0, "abc", "nan", "inf", "-inf"]:
++            with self.subTest(amount=amount):
++                with self.assertRaises(ValueError):
++                    self.tracker.add_expense(
++                        "Invalid", amount, "Food"
++                    )
++
++        self.assertEqual(self.tracker.get_expenses(), [])
++
++    def test_R1_valid_amount(self):
++        self.tracker.add_expense("Lunch", "2500", "Food")
++        self.assertEqual(self.tracker.get_total(), 2500)    
+ 
+ if __name__ == "__main__":
+     unittest.main()

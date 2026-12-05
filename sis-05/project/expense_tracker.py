@@ -1,4 +1,4 @@
-
+import math
 import json
 from pathlib import Path
 
@@ -8,11 +8,22 @@ class ExpenseTracker:
         self.expenses = []
 
     def add_expense(self, name, amount, category):
+        try:
+            amount = float(amount)
+        except (ValueError, TypeError, OverflowError):
+            raise ValueError("Amount must be a valid number.")
+
+        if not math.isfinite(amount) or amount <= 0:
+            raise ValueError(
+                "Amount must be positive and finite."
+            )
+
         expense = {
             "name": name,
-            "amount": float(amount),
+            "amount": amount,
             "category": category
         }
+
         self.expenses.append(expense)
 
     def delete_expense(self, index):

@@ -1,0 +1,82 @@
+test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) ... 
+  test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount=-500) ... FAIL
+  test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount=0) ... FAIL
+  test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='nan') ... FAIL
+  test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='inf') ... FAIL
+  test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='-inf') ... FAIL
+test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) ... FAIL
+test_R1_valid_amount (test_expense_tracker.TestExpenseTracker.test_R1_valid_amount) ... ok
+test_add_expense (test_expense_tracker.TestExpenseTracker.test_add_expense) ... ok
+test_delete_expense (test_expense_tracker.TestExpenseTracker.test_delete_expense) ... ok
+test_filter_by_category (test_expense_tracker.TestExpenseTracker.test_filter_by_category) ... ok
+test_total_expenses (test_expense_tracker.TestExpenseTracker.test_total_expenses) ... ok
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount=-500)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 37, in test_R1_invalid_amounts
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 37, in test_R1_invalid_amounts
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='nan')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 37, in test_R1_invalid_amounts
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='inf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 37, in test_R1_invalid_amounts
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts) (amount='-inf')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 37, in test_R1_invalid_amounts
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R1_invalid_amounts (test_expense_tracker.TestExpenseTracker.test_R1_invalid_amounts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\Kabyl Daryn\se-practice\sis-05\project\test_expense_tracker.py", line 42, in test_R1_invalid_amounts
+    self.assertEqual(self.tracker.get_expenses(), [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'name': 'Invalid', 'amount': -500.0, 'ca[237 chars]od'}] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+{'name': 'Invalid', 'amount': -500.0, 'category': 'Food'}
+
++ []
+- [{'amount': -500.0, 'category': 'Food', 'name': 'Invalid'},
+-  {'amount': 0.0, 'category': 'Food', 'name': 'Invalid'},
+-  {'amount': nan, 'category': 'Food', 'name': 'Invalid'},
+-  {'amount': inf, 'category': 'Food', 'name': 'Invalid'},
+-  {'amount': -inf, 'category': 'Food', 'name': 'Invalid'}]
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.008s
+
+FAILED (failures=6)

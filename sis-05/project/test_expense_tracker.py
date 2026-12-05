@@ -31,7 +31,19 @@ class TestExpenseTracker(unittest.TestCase):
         self.tracker.delete_expense(0)
 
         self.assertEqual(len(self.tracker.get_expenses()), 0)
+    def test_R1_invalid_amounts(self):
+        for amount in [-500, 0, "abc", "nan", "inf", "-inf"]:
+            with self.subTest(amount=amount):
+                with self.assertRaises(ValueError):
+                    self.tracker.add_expense(
+                        "Invalid", amount, "Food"
+                    )
 
+        self.assertEqual(self.tracker.get_expenses(), [])
+
+    def test_R1_valid_amount(self):
+        self.tracker.add_expense("Lunch", "2500", "Food")
+        self.assertEqual(self.tracker.get_total(), 2500)    
 
 if __name__ == "__main__":
     unittest.main()

@@ -35,9 +35,12 @@ def main():
             amount = input("Amount: ")
             category = input("Category: ")
 
-            tracker.add_expense(name, amount, category)
-            tracker.save()
-            print("Expense added.")
+            try:
+                tracker.add_expense(name, amount, category)
+                tracker.save()
+                print("Expense added.")
+            except ValueError as e:
+                print(f"Error: {e}")
 
         elif choice == "2":
             show_expenses(tracker.get_expenses())

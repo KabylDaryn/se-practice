@@ -313,24 +313,53 @@ Evidence:
 
 ### 5.1 The builder
 
+
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | Google Sheets |
+| Plan (must be a free one: say so) | Free personal Google account. No paid subscription required. |
+| Built-in AI used (`no`, or `yes` and for what) | no |
+| Export (what is in `lowcode/`) | lowcode/smart-campus.xlsx — exported spreadsheet containing the input controls, formulas and fictional booking data. |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | Cell B4, plain-text HH:MM input. |
+| Duration control | Cell B5, whole-minute input validated using a formula. |
+| Room-status control | Cell B6, dropdown with No and Yes options. |
+| Current-time control | Cell B7, plain-text HH:MM input, default 09:00. |
+| Bookings data (where B1 and B2 live) | D5:F6. B1 is 10:00–11:00 and B2 is 14:00–15:00. |
+| Availability workflow (the rules, in order) | invalid_time, past_time, too_long, room_blocked, overlap, available. |
+| Expressions or scripts (paste each one) | Seven spreadsheet formulas, listed below. No Apps Script or external connectors. |
+
+**B14 — Start minutes**
+
+    =IFERROR(IF(REGEXMATCH(TO_TEXT(B4),"^([01][0-9]|2[0-3]):[0-5][0-9]$"),VALUE(LEFT(B4,2))*60+VALUE(RIGHT(B4,2)),-1),-1)
+
+**B15 — Current minutes**
+
+    =IFERROR(IF(REGEXMATCH(TO_TEXT(B7),"^([01][0-9]|2[0-3]):[0-5][0-9]$"),VALUE(LEFT(B7,2))*60+VALUE(RIGHT(B7,2)),-1),-1)
+
+**B16 — Duration minutes**
+
+    =IFERROR(IF(REGEXMATCH(TRIM(TO_TEXT(B5)),"^[0-9]+$"),VALUE(B5),-1),-1)
+
+**B17 — End minutes**
+
+    =B14+B16
+
+**B10 — Reason code**
+
+    =IFS(OR(B14<0,B15<0,B16<=0,B17>1440),"invalid_time",B14<=B15,"past_time",B16>120,"too_long",B6="Yes","room_blocked",OR(AND(B14<ROUND(TIMEVALUE(F5)*1440,0),B17>ROUND(TIMEVALUE(E5)*1440,0)),AND(B14<ROUND(TIMEVALUE(F6)*1440,0),B17>ROUND(TIMEVALUE(E6)*1440,0))),"overlap",TRUE,"available")
+
+**B9 — Availability**
+
+    =B10="available"
+
+**B11 — Message**
+
+    =SWITCH(B10,"invalid_time","Enter valid times and a positive whole duration ending by 24:00.","past_time","Choose a start time later than now.","too_long","A booking can last at most 120 minutes.","room_blocked","Room A-101 is blocked.","overlap","The requested time overlaps an existing booking.","available","Room A-101 is available for the requested time.","Unknown result")
 
 ### 5.3 What the builder cannot implement
 
@@ -339,11 +368,28 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | Requirement | What I did instead |
 | --- | --- |
-| | |
+| Independent web application interface | Used formatted spreadsheet cells as input controls and result fields. |
+| Automatic source-code testing with Vitest | Executed the common acceptance cases manually in Google Sheets. |
+
+The spreadsheet implements the availability workflow using
+built-in formulas. It does not provide an independent React
+interface or the same automated testing infrastructure.
 
 ### 5.4 Incomplete, mocked or simulated
 
 <!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
+No availability results are simulated or manually entered.
+The formulas calculate the results from the input cells.
+
+The room and booking data are fictional, as required by the
+contract. No real reservation is created, and no external
+database is connected.
+
+Evidence:
+- evidence/lowcode-available.png
+- evidence/lowcode-overlap.png
+- evidence/lowcode-invalid.png
+- lowcode/smart-campus.xlsx
 
 ---
 
@@ -354,14 +400,34 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min | Available · `available` | | | | |
-| T2 | 10:30, 60 min | Unavailable · `overlap` | | | | |
-| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | | | | |
-| T4 | 11:30, 0 min | validation error · `invalid_time` | | | | |
-| T5 | 11:30, 121 min | validation error · `too_long` | | | | |
-| T6 | 08:00, 30 min | validation error · `past_time` | | | | |
-| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | | | | |
-| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | | | | |
+| T1 | 11:30, 60 min | Available · `available` | true, available | PASS | TRUE, available | PASS |
+| T2 | 10:30, 60 min | Unavailable · `overlap` | false, overlap | PASS | FALSE, overlap | PASS |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | false, room_blocked | PASS | FALSE, room_blocked | PASS |
+| T4 | 11:30, 0 min | validation error · `invalid_time` | false, invalid_time | PASS | FALSE, invalid_time | PASS |
+| T5 | 11:30, 121 min | validation error · `too_long` | false, too_long | PASS | FALSE, too_long | PASS |
+| T6 | 08:00, 30 min | validation error · `past_time` | false, past_time | PASS | FALSE, past_time | PASS |
+| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | true, available | PASS | TRUE, available | PASS |
+| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | B1 and B2 unchanged | PASS | B1 and B2 unchanged | PASS |
+
+Both implementations passed all eight common test cases.
+
+The code-based implementation was tested using Vitest.
+The low-code implementation was tested manually in Google Sheets.
+
+Both implementations returned the expected availability
+decisions and reason codes without modifying the existing
+booking data.
+
+No test results were simulated.
+
+Evidence:
+- app/src/availability.test.ts
+- evidence/code-desktop.png
+- evidence/code-narrow.png
+- evidence/lowcode-available.png
+- evidence/lowcode-overlap.png
+- evidence/lowcode-invalid.png
+- lowcode/smart-campus.xlsx
 
 ---
 

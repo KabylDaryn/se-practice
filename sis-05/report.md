@@ -507,36 +507,16 @@ At least five risks, at least two `confirmed`. **Component:** a path in `project
 | R6 | maintainability | Limited test coverage → defects remain undetected → future regressions. | project/test_expense_tracker.py | Four baseline tests only; no invalid input or persistence tests. | confirmed | 3 | 2 | 6 | Add regression, boundary and persistence tests. | Developer | Inspect test coverage and run the expanded test suite. |
 | R7 | agent operations | No tracked CI workflow → checks are not automatically enforced → unverified changes may be accepted. | missing: CI quality gate | git ls-files returned no .github/workflows files. | confirmed | 2 | 2 | 4 | Configure CI and require human review. | Developer | Verify CI execution and repository review requirements. |
 
+
 ### 6.2 The top two for action
 
-1. **R1 — Invalid expense amounts (9/9).**
+Two confirmed risks, highest score first, each with the evidence that justifies its score.
 
-   The likelihood is 3 because invalid input can easily be entered
-   during normal application use. The impact is 3 because invalid
-   values affect the application's main purpose: calculating expenses.
+1. **R1** — Score 9 (L=3, I=3). Negative amounts were accepted and reduced the total to 500.0, while NaN produced an invalid total. Invalid input is likely during normal use and seriously affects calculation accuracy.
+2. **R2** — Score 9 (L=3, I=3). The experiment showed Before: 1 and After: 0 when deleting with index -1. Invalid indexes are likely during normal use and can cause unintended data loss.
 
-   My experiment accepted a negative expense and reduced the total
-   from 1000.0 to 500.0. NaN also produced an invalid total.
+---
 
-   I selected this risk because correct financial calculations
-   are essential for the application.
-
-2. **R2 — Invalid deletion indexes (9/9).**
-
-   The likelihood is 3 because users can accidentally enter an
-   invalid expense number. The impact is 3 because incorrect
-   deletion can remove an expense and the application then saves
-   the modified data.
-
-   My experiment reproduced IndexError. Code inspection also
-   showed that entering zero in the CLI produces index -1,
-   which Python accepts as the last list element.
-
-   I selected this risk to prevent unintended deletion and
-   improve application reliability.
-
-Both risks have the highest score. R1 is listed first because
-accurate expense calculations are the core purpose of the project.
 
 ---
 
@@ -1141,6 +1121,17 @@ and safer JSON handling.
      were flaky was unsupported: ten runs, ten passes." -->
 
 <!-- Write your reflection below this line -->
+## AI-Assisted Development Reflection
+
+I used ChatGPT (GPT-6) to analyze the Expense Tracker project. I provided the project instructions from `AGENTS.md`, the source code from `expense_tracker.py` and `main.py`, and the existing unit tests from `test_expense_tracker.py`. This context helped the assistant understand the project architecture, coding conventions, and testing requirements.
+
+One useful AI suggestion was to examine input validation, especially negative or non-numeric expense amounts and invalid deletion indexes. These are realistic risks because the application accepts user input directly. However, some suggestions, such as treating JSON file corruption as a confirmed vulnerability, needed further verification. A possible risk is not automatically a proven defect.
+
+I personally reviewed the existing implementation and test cases to understand how expenses are added, deleted, calculated, and stored. I also considered whether the suggested risks were supported by the actual code. The tests helped me distinguish between existing functionality and behavior that still needed additional verification. I did not treat an AI recommendation as proof without checking the implementation or test evidence.
+
+The `AGENTS.md` file improved the process by providing clear project instructions, defining the architecture, listing safe commands, and explaining testing expectations. It also helped keep the work focused and prevented unnecessary changes. However, the instructions could be improved by including specific risk-analysis requirements and expected test coverage.
+
+Overall, AI was useful for identifying possible problems and organizing the analysis, but the final decisions required my own review and verification.
 
 ---
 
@@ -1152,37 +1143,37 @@ At least **three** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | ChatGPT, 2026-12-05 |
+| Exact model | GPT-6.2 |
+| Prompt (summary) | Analyze the Expense Tracker project and identify security, data integrity and reliability risks without modifying the code. |
+| Output I used | Seven candidate risks, proposed risk scores and mitigation recommendations. |
+| Problems I found in it | Some risks were based only on static code inspection. Actual data loss and unsafe file access were not reproduced. |
+| Changes I made | Investigated the findings using local commands and classified R4 and R5 as plausible. |
+| How I verified it | Python experiments, source code inspection, Select-String and git status. |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | ChatGPT, 2026-12-05 |
+| Exact model | GPT-6.2 |
+| Prompt (summary) | Continue with mitigation R1 and validate expense amounts. |
+| Output I used | Amount validation using math.isfinite(), exception handling and regression tests. |
+| Problems I found in it | Unit tests did not automatically verify CLI behaviour or JSON persistence. |
+| Changes I made | Added validation and exception handling to the application. |
+| How I verified it | R1-before.txt, R1-after.txt, R1-diff.txt and manual CLI testing. |
 
 ### 11.3 Exchange 3
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | ChatGPT, 2026-12-05 |
+| Exact model | GPT-6.2 |
+| Prompt (summary) | Continue with mitigation R2 and prevent invalid expense deletion. |
+| Output I used | Index type and bounds validation, CLI exception handling and three regression tests. |
+| Problems I found in it | Automated tests covered the business logic but not the entire CLI interaction. |
+| Changes I made | Added index validation and handled invalid deletion requests. |
+| How I verified it | R2-before.txt, R2-after.txt, R2-diff.txt and manual tests with 0, 99 and abc. |
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 
@@ -1190,4 +1181,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| none | No remaining failed checks. |

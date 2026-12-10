@@ -1,0 +1,18 @@
+<section class="page-heading">
+  <h1>$heading</h1>
+  $wave
+  <p class="page-intro">$intro</p>
+</section>
+<section class="projects-section" aria-label="$heading">
+  <div class="filter-controls" data-project-filter hidden>
+    <label for="project-filter">$filter_label</label>
+    <div class="filter-row">
+      <input id="project-filter" type="search" autocomplete="off" placeholder="$filter_placeholder">
+      <button type="button" data-clear-filter disabled>$clear_label</button>
+    </div>
+  </div>
+  <p class="no-results" data-no-results role="status" aria-live="polite" hidden>$no_results</p>
+  <div class="project-list">
+    $projects
+  </div>
+</section>

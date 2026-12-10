@@ -29,7 +29,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | --- | --- |
 | Target audience | KBTU classmates, instructors and visitors interested in my work. |
 | User goals | Learn what I study, explore a project and find my GitHub profile in a preferred language. |
-| Scope | A home page about my studies at KBTU and my interest in football, plus a project page explaining how I built and tested this website. |
+| Scope | A multilingual portfolio with a home menu, a searchable Projects page featuring MatchUp and StrikeZone, an Exploring IT page about career interests, and a Beyond Coding page about football. |
 | Constraints | Support Kazakh, Russian and English on desktop and mobile. Deploy over HTTPS on a free InfinityFree subdomain. |
 | Risks | Switching languages could lose the current page. Longer translated labels could overflow on small screens. A project description could accidentally expose private information. |
 | Exclusions | No student ID, grades, personal documents, home address or phone number. No visitor accounts or private uploads. |
@@ -40,12 +40,12 @@ At least 8 functional requirements:
 
 | ID | Functional requirement |
 | --- | --- |
-| FR-01 | The home page shall introduce my studies at KBTU and my interest in football. |
-| FR-02 | The project page shall describe how I built the website and give one example of a test I ran. |
+| FR-01 | Home shall introduce my studies at KBTU and link to Projects, Exploring IT and Beyond Coding. |
+| FR-02 | Projects shall present MatchUp and StrikeZone, describe my contribution to each, and include a short note on how this portfolio was built and tested. |
 | FR-03 | Visitors shall be able to navigate from Home to Project and back in the current language. |
 | FR-04 | Both pages shall offer a language switch for Kazakh, Russian and English. Switching shall open the same page in the selected language. |
 | FR-05 | Each language version shall provide translated navigation, buttons, feedback messages, page titles and descriptions. |
-| FR-06 | The home page shall let visitors filter the project list by title. An unmatched search shall display feedback in the selected language, and clearing the filter shall restore the list. |
+| FR-06 | The Projects page shall let visitors filter projects by title, display a localized message when no titles match, and restore the full list when the filter is cleared. |
 | FR-07 | The contact section shall link to my public GitHub profile at https://github.com/KabylDaryn. |
 | FR-08 | The home page shall include a privacy statement explaining whether the site stores search terms or collects contact details. |
 
@@ -79,7 +79,7 @@ At least one criterion per story, in Given / When / Then:
 
 | ID | Story | Given | When | Then |
 | --- | --- | --- | --- | --- |
-| AC-01 | US-01 | I open the home page in any supported language | I read the introduction | It mentions the author's studies at KBTU and interest in football in the selected language. |
+| AC-01 | US-01 | I open Home in any supported language | I read the introduction and follow Beyond Coding | Home identifies my studies at KBTU, and Beyond Coding opens in the same language and mentions my interest in football. |
 | AC-02 | US-02 | I am on the home page | I follow the Project link | The project opens in the same language and describes the implementation and one test that was run. |
 | AC-03 | US-02 | I am on the project page | I follow the Home link | The home page opens in the same language in one click or tap. |
 | AC-04 | US-03 | I am on either page | I switch to each of the other two languages | The same logical page stays open. Its heading, navigation, browser title, description and HTML language attribute match the selected language. |
@@ -128,8 +128,8 @@ language version exists (`n/a` for an image without text).
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
 | Home — introduction and studies at KBTU | planned | planned | planned | My own account of my studies | I chose to share this information. |
-| Home — football interest | planned | planned | planned | My own account of my hobby | I chose to share this interest. |
-| Home — project listing, filter and feedback messages | planned | planned | planned | Original interface text for this portfolio, drafted with AI assistance | Written for this site. |
+|Beyond Coding — football interest | planned | planned | planned | My own account of my hobby | I chose to share this interest. |
+| Projects — project listing, filter and feedback messages | planned | planned | planned | Original interface text for this portfolio, drafted with AI assistance | Written for this site. |
 | Project — how I built and tested the portfolio | planned | planned | planned | My project files, commits and test results | I will describe my own work and link to evidence in my repository. |
 | Contact — link to my GitHub profile | planned | planned | planned | My public profile, KabylDaryn; GitHub hosts the destination | Link to the profile using a text label. |
 | Privacy statement | planned | planned | planned | Original text based on the site's actual behavior | Written for this site and subject to verification before launch. |
@@ -173,29 +173,37 @@ The portfolio will have no contact form or message database.
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+Home — Daryn, so far.
+├── Projects — filter projects by title
+│   ├── MatchUp — project overview and my contribution
+│   └── StrikeZone — Unity prototype and my contribution
+├── Exploring IT — interests and possible next steps
+└── Beyond Coding — football
+
+Every page: Home link and Қазақша / Русский / English switch.
+Footer: GitHub profile and privacy statement.
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | [Desktop wireframe](design/wireframe-desktop.puml) |
+| Mobile | [Mobile wireframe](design/wireframe-mobile.puml) |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | Sequence diagram | [Language switch on the Projects page](design/language-switch.puml) |
+| Structure | Component diagram | [Portfolio components](design/components.puml) |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | The portfolio has four main pages: Home, Projects, Exploring IT and Beyond Coding. The Projects page presents MatchUp and StrikeZone with screenshots and notes about my contribution. All pages share a header, language switch, footer and stylesheet. |
+| Navigation | Home links to the three sections. Each section provides a route back to Home. The footer contains a GitHub profile link and a link to the privacy statement. |
+| Language switching | Each page links directly to its Kazakh, Russian and English equivalents. For example, the English Projects page links to /kk/projects.html in Kazakh. A build script generates these pages from shared templates and translation files. |
+| Storage | The published site consists of static HTML, CSS, JavaScript and images. The project filter runs in the browser and keeps the search text in memory until the visitor leaves or reloads the page. |
 
 ### 4.4 Design decisions
 
@@ -203,17 +211,17 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Generate a separate HTML page for each language from shared templates. | Replace the text with JavaScript after the page loads. | Each translation has a direct link and works with JavaScript disabled. Editing a translation requires rebuilding the HTML files. |
+| 2 | Use Home as a short introduction and menu. Keep project screenshots on the Projects page. | Put both projects and their screenshots on Home. | Home loads fewer images and gives equal visibility to the three sections. Reaching the project details takes one extra click. |
+| 3 | Place the three section links in one row on desktop and stack them on mobile. | Keep a horizontal menu at every width. | Stacked links take more vertical space but give longer Kazakh and Russian labels room to wrap. |
+
+
 
 ### 4.5 Reused components
 
-A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
-is none.
-
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| none | No third-party UI template, CSS framework, icon set or web font is planned. The layout and decorative waves will use custom styles. | Not applicable. |
 
 ---
 

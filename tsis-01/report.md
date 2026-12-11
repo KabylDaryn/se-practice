@@ -108,14 +108,13 @@ At least one criterion per story, in Given / When / Then:
 The commit you pushed for each checkpoint, and what changed since the previous one. *Questions asked*
 is optional: a question you asked me, and the answer, if any.
 
-| Checkpoint | Date | Commit | Questions asked | What changed |
+| Checkpoint | Date | Commit | Questions asked | | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
-| CP2 Design | | | | |
-| CP3 Prototype | | | | |
+| CP1 Requirements | 2026-12-11 | `642b912` | | Defined the scope, requirements, user stories, acceptance criteria, backlog and privacy inventory. |
+| CP2 Design | 2026-12-11 | `8b15405` | | Added the sitemap, desktop and mobile wireframes, a language-switch sequence diagram and a component diagram. |
+| CP3 Prototype | 2026-12-11 | `91cefc9` | | Committed the first AI-generated prototype unchanged: four pages in each of three languages, shared templates and a project filter. |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
-
 ---
 
 ## 3. Task 2 — content, privacy and ethics
@@ -229,12 +228,22 @@ At least two.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** `91cefc9`
 
 The exact initial prompt:
 
 ```text
-(paste here)
+Build the first working version of my TSIS 01 portfolio in tsis-01/site/. Read sections 2–4 of tsis-01/report.md and the four design files in tsis-01/design/ first. Only edit site/. Leave Git commits and the report to me.
+
+I am Daryn, an Information Systems student at KBTU. Create four pages: Home, Projects, Exploring IT and Beyond Coding. Home is a short introduction and menu with the heading “Daryn, so far.” Use a warm white background, graphite text, and orange and apricot waves along the bottom. On the Projects page, repeat the wave as a small accent under the heading. Use a horizontal layout on desktop and stack the section links on mobile.
+
+Projects should introduce MatchUp, a coursework project with a sports venue directory, and StrikeZone, a 2D Unity prototype. Include a local title filter, a translated no-results message, and a way to restore the full list. Use original project screenshots if available. If they are missing, use text-only cards. Do not invent screenshots, features, personal contributions or test results.
+
+Exploring IT should present business analysis as one of my interests. I am still exploring my career options. Beyond Coding should mention my interest in football. Link to my public GitHub profile at https://github.com/KabylDaryn and include a short privacy statement describing the actual behavior of the site.
+
+Generate static HTML from shared templates and separate Kazakh, Russian and English translation files. Every page must work in all three languages. The language switch must preserve the current page. Translate the navigation, controls, feedback, page titles and descriptions. Set the correct HTML lang attribute and UTF-8 encoding. Navigation must work with JavaScript disabled.
+
+Use semantic HTML, responsive CSS, visible keyboard focus and vanilla JavaScript for the filter. Use no paid services, trackers, external fonts, credentials or private information. Include site/README.md and site/AGENTS.md with build and preview commands, conventions and acceptance criteria. Generate the ready-to-serve pages as part of this first output. In your response, list the files created, the exact preview command, and any known limitations.
 ```
 
 ### 5.2 Clean-up of the generated code

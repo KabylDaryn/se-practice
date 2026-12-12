@@ -113,7 +113,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-11 | `642b912` | | Defined the scope, requirements, user stories, acceptance criteria, backlog and privacy inventory. |
 | CP2 Design | 2026-12-11 | `8b15405` | | Added the sitemap, desktop and mobile wireframes, a language-switch sequence diagram and a component diagram. |
 | CP3 Prototype | 2026-12-11 | `91cefc9` | | Committed the first AI-generated prototype unchanged: four pages in each of three languages, shared templates and a project filter. |
-| CP4 Quality | | | | |
+| CP4 Quality | 2026-12-12 | `0e25496` | | Added project screenshots and localized descriptions, fixed same-language navigation, and recorded filter, keyboard and responsive layout tests. |
 | CP5 Launch | | | | |
 ---
 
@@ -413,12 +413,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | https://daryn-portfolio.infinityfreeapp.com/kk/projects.html|
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | https://daryn-portfolio.infinityfreeapp.com/ |
+| Final commit | `0e25496` |
+| Release tag | `tsis-01-release` |
+| Launch date | 2026-12-12 |
+| Hosting limitations | One external check returned HTTP 503. The public site subsequently opened in Chrome. |
+| Known limitations | The mobile screenshot records a responsive browser viewport. Physical-device testing is unverified. |
 
 ### 9.2 Checks on the deployed site
 

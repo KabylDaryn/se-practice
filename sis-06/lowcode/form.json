@@ -1,0 +1,22 @@
+﻿{
+  "title": "Seat Check",
+  "description": "Print workshop · 3 seats left · Checking does not reserve seats.",
+  "showQuestionNumbers": "off",
+  "completeText": "Check availability",
+  "elements": [
+    {
+      "type": "text",
+      "name": "size",
+      "title": "Group size (1–4)",
+      "isRequired": true,
+      "requiredErrorText": "Enter 1 to 4",
+      "validators": [
+        {"type": "regex", "regex": "^[1-4]$", "text": "Enter 1 to 4"}
+      ]
+    }
+  ],
+  "completedHtmlOnCondition": [
+    {"expression": "{size} > 3", "html": "<h2>Not enough seats</h2>"}
+  ],
+  "completedHtml": "<h2>Available</h2>"
+}

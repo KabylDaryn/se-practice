@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "playwright-core": "^1.66.0",
+    "survey-core": "^3.3.1",
+    "survey-js-ui": "^3.3.1"
+  }
+}

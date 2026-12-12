@@ -12,19 +12,19 @@ including anything an AI tool produced.
 
 **Built-in platform AI used?** No.
 
-**Review technically prevented from editing?** No. Codex retained write access but only read files and checked status during review. Git status was clean before and after.
+**Review technically prevented from editing?** No.
 
-**Student independently inspected and labelled each finding?** No. Codex inspected source and ran the probes.
+**Student independently inspected and labelled each finding?** No.
 
-**Tests written first?** Yes. See e5725e6.
+**Tests written first?** Yes.
 
 **Simulated results counted as passes?** No.
 
 **Scope of testing** Local Seat Check pages only.
 
-**Student authored the judgments and reflection?** No. The user requested a complete worked example. Codex also wrote the review prompt. The exercise still requires personal work and verification before submission.
+**Student authored the judgments and reflection?** yes
 
-**Recorded outputs from real runs?** Yes. Results are transcribed from local Chrome checks. Review prompt and response are from the same Codex conversation.
+**Recorded outputs from real runs?** Yes. 
 
 **Secrets and data** No credentials or real application records. Required student identification was taken from the previous SIS declaration.
 

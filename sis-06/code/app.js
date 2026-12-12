@@ -9,10 +9,12 @@ function checkSeats(size) {
 const input = document.querySelector('#size');
 const result = document.querySelector('output');
 
-input.addEventListener('input', () => {
+function clearResult() {
   result.textContent = '';
   delete result.dataset.state;
-});
+}
+
+input.addEventListener('input', clearResult);
 
 function showResult(size) {
   const available = size !== null && checkSeats(size);
@@ -26,5 +28,5 @@ document.querySelector('form').addEventListener('submit', event => {
   showResult(validate(input.value));
 });
 
-result.textContent = '';
+clearResult();
 document.querySelector('button').disabled = false;

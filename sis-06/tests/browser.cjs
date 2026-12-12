@@ -21,7 +21,10 @@ async function run(browser, side) {
     for (const value of inputs) {
       if (low && !await field.isVisible()) await page.getByText('Check another group').click();
       await field.fill(value);
-      if (index === 0 && low) await page.screenshot({path:'evidence/lowcode-input.png'});
+      if (index === 0 && low) {
+        await field.blur();
+        await page.screenshot({path:'evidence/lowcode-input.png', animations:'disabled'});
+      }
       await page.getByRole('button',{name:'Check availability'}).click();
       const answer = page.getByText(/^(Available|Not enough seats|Enter 1 to 4)$/).first();
       await answer.waitFor();

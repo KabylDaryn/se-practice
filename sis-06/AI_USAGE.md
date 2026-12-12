@@ -6,33 +6,28 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | code-based implementation (Task 2) | |
-| | | read-only code review (Task 5) | none — "do not modify files" |
-| | | | |
+| OpenAI Codex | GPT-6 | Application, SurveyJS definition, test automation, fixes and screenshots | code/, lowcode/, tests/*.cjs, package files, evidence/ and .gitignore |
+| OpenAI Codex | GPT-6 | Same-session read-only self-review | No files changed during review |
+| OpenAI Codex | GPT-6 | Worked example including criteria, verdicts, labels, threat model, decision and sample reflection | report.md, AI_USAGE.md and submission.yml |
 
-**The low-code platform's built-in AI:** not used / used for:
-<!-- Say what it generated, and what you changed afterwards. -->
+**Built-in platform AI used?** No.
 
-**The code review ran in a mode where the assistant could not modify files, and `git status`
-showed no change afterwards:** yes / no
+**Review technically prevented from editing?** No. Codex retained write access but only read files and checked status during review. Git status was clean before and after.
 
-**Every finding in report.md §6.2 was labelled after I opened the file or ran the case myself:** yes / no
+**Student independently inspected and labelled each finding?** No. Codex inspected source and ran the probes.
 
-**The eight test cases in report.md §5 were written before I built either version:** yes / no
+**Tests written first?** Yes. See e5725e6.
 
-**No simulated or mocked result is counted as PASS:** yes / no
+**Simulated results counted as passes?** No.
 
-**I tested only my own application, on my own machine or my own free account:** yes / no
+**Scope of testing** Local Seat Check pages only.
 
-**The acceptance criteria, the labels, the verdicts, the threat model, the selection, the decision
-and the reflection are my own judgement, written by me:** yes / no
+**Student authored the judgments and reflection?** No. The user requested a complete worked example. Codex also wrote the review prompt. The exercise still requires personal work and verification before submission.
 
-**Every output in report.md was pasted from a real run, unedited:** yes / no
+**Recorded outputs from real runs?** Yes. Results are transcribed from local Chrome checks. Review prompt and response are from the same Codex conversation.
 
-**No real credentials, payment details, student records or personal data are anywhere in `sis-06/`:** yes / no
+**Secrets and data** No credentials or real application records. Required student identification was taken from the previous SIS declaration.
 
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+**Student understanding and acceptance** Pending independent review. No personal attestation has been made.
 
-Signed: <your name>
-Date:
+Unsigned draft prepared 2026-12-12.

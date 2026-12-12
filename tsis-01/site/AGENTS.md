@@ -1,5 +1,12 @@
 # Site contribution guide
 
+## Scope
+
+This directory contains the source and generated HTML for Daryn's KBTU portfolio.
+It includes Home, Projects, Exploring IT and Beyond Coding in Kazakh, Russian
+and English. Edit shared layouts in templates/, localized text in translations/
+and styles in assets/css/. Run build.py to regenerate the published pages.
+
 ## Build and preview
 
 Run these commands from the repository root:

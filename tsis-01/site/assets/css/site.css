@@ -420,3 +420,15 @@ h2 {
     transition-duration: 0.01ms !important;
   }
 }
+.project-card {
+  min-width: 0;
+}
+
+.project-card .project-screenshot {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
+}

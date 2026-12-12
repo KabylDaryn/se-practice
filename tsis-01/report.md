@@ -253,11 +253,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Reviewed the page-building logic in build.py. Removed the renderers dictionary when the build began passing the asset path directly to the Projects renderer. |
+| Placeholder text | Reviewed the project cards in the browser. Both cards had project names and descriptions. The first version used text-only cards because screenshots were unavailable. I added my project screenshots in CP4. |
+| Fabricated claims | Reviewed the Exploring IT introduction and the project descriptions. The introduction presents business analysis as an interest. The cards describe MatchUp as coursework and StrikeZone as a Unity prototype. |
+| Exposed secrets | A scan of the complete site directory is pending. The site has no login or contact form. |
+| Unnecessary packages | Reviewed the imports in build.py. The generator uses the Python standard library and requires no third-party Python packages. |
 
 ---
 
@@ -270,23 +270,24 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Home link | navigation | Басты бет | Главная | Home |
+| Projects link | navigation | Жобалар | Проекты | Projects |
+| Exploring IT link | navigation | IT саласын зерттеу | Знакомство с IT | Exploring IT |
+| Beyond Coding link | navigation | Бағдарламалаудан тыс | За пределами кода | Beyond Coding |
+| Clear project filter | button | Барлық жобаны көрсету | Показать все проекты | Show all projects |
+| No matching project | validation | Бұл атауға сәйкес жоба табылмады. | Проектов с таким названием не найдено. | No projects match that title. |
+| Projects page title | metadata | Жобалар — Дарын | Проекты — Дарын | Projects — Daryn |
+| Projects description | metadata | MatchUp курстық жобасы және StrikeZone атты Unity-дегі 2D прототипі. | Курсовой проект MatchUp и 2D-прототип StrikeZone на Unity. | Coursework project MatchUp and StrikeZone, a 2D Unity prototype. |
+| Filter label | content | Жобаларды атауы бойынша сүзу | Фильтр проектов по названию | Filter projects by title |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | GitHub Copilot helped generate the first language files. I inspected the Projects page in Kazakh, Russian and English in Chrome. I checked the translated headings and filter controls, the Kazakh no-results message and both Kazakh image descriptions. A full review of the remaining pages is pending. |
+| How the switch keeps the visitor on the same page | Each language link points to the equivalent page in the target language. On Projects, I followed kk → ru → en and stayed on Projects at both steps. |
+| `lang` attribute per language | build.py passes the current locale to the layout: kk, ru or en. Chrome DevTools showed lang="kk" on the Kazakh page. |
+| UTF-8 and Kazakh letters checked on the deployed site | Kazakh text rendered locally in Chrome, including “Қазақша” and “Бұл атауға сәйкес жоба табылмады.” Verification on the public HTTPS site is pending CP5. |
 
 ---
 
@@ -298,12 +299,14 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01 | T-14 | PASS |
+| AC-02 | FR-02, FR-03 | T-05, T-13 | PASS |
+| AC-03 | FR-03, NFR-02 | T-06 | PASS |
+| AC-04 | FR-04, FR-05 | T-03, T-04, T-17 | PASS |
+| AC-05 | NFR-01, NFR-02, NFR-03 | T-07, T-08, T-09, T-18 | PASS |
+| AC-06 | FR-06, NFR-03 | T-16 | PASS |
+| AC-07 | FR-06, NFR-03 | T-02 | PASS |
+| AC-08 | FR-07, FR-08 | T-15 | PASS |
 
 ### 7.2 Executed tests
 
@@ -313,18 +316,25 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | forms | Enter StrikeZone in the project filter. | Show only the matching project. | MatchUp disappeared. StrikeZone and its screenshot remained visible. | PASS | Chrome, Windows, localhost, kk |
+| T-02 | error handling | Enter zzz, then use Tab and Enter to reset the filter. | Display a localized no-results message, then restore both cards. | “Бұл атауға сәйкес жоба табылмады.” appeared. Reset cleared the field and restored both projects. | PASS | Chrome, Windows, localhost, kk |
+| T-03 | language switching | On Kazakh Projects, select Русский. | Open Russian Projects with both screenshots. | /ru/projects.html opened with Russian controls and both screenshots. | PASS | Chrome, Windows, localhost, kk → ru |
+| T-04 | language switching | On Russian Projects, select English and inspect both cards. | Open English Projects with both screenshots. | /projects.html opened with the correct heading. Screenshots were initially missing; both appeared after Ctrl+F5. | PASS | Chrome, Windows, localhost, ru → en |
+| T-05 | navigation | From Kazakh Home, select Жобалар. | Open Projects in the same language. | /kk/projects.html opened. | PASS | Chrome, Windows, localhost, kk |
+| T-06 | navigation | On Kazakh Projects, select Басты бет. | Return to Kazakh Home in one click. | /kk/index.html opened. | PASS | Chrome, Windows, localhost, kk |
+| T-07 | responsive layout | Set the viewport to 320 × 554 px and open Exploring IT from Kazakh Home. | Language controls and navigation are usable at phone width. | The controls were visible, vertical scrolling worked and /kk/exploring-it.html opened. | PASS | Chrome DevTools, localhost, kk |
+| T-08 | responsive layout | Compare document scrollWidth and clientWidth on Kazakh Home at 320 px. | The horizontal overflow is 0 px. | The initial comparison returned false. On retest the difference was 0 px. The original cause was not established. | PASS | Chrome DevTools, 320 × 554 px, localhost |
+| T-09 | responsive layout | Measure scrollWidth minus clientWidth on Kazakh Projects at 320 px. | The difference is 0 px. | The console returned 0 px with the screenshot cards on the page. | PASS | Chrome DevTools, 320 × 554 px, localhost |
+| T-10 | accessibility | Inspect the alt attributes of both project screenshots. | Both images have descriptive Kazakh text. | The console returned descriptions of the MatchUp facilities and the top-down StrikeZone scene. | PASS | Chrome DevTools, localhost, kk |
+| T-11 | links | Follow the GitHub profile link in the Kazakh Projects footer. | Open the author's GitHub profile. | The browser opened https://github.com/KabylDaryn. | PASS | Chrome, Windows, localhost, kk |
+| T-12 | browser compatibility | Open English Projects in Edge and enter StrikeZone in the filter. | Show only StrikeZone with its screenshot. | Edge hid MatchUp and displayed the StrikeZone card and screenshot. | PASS | Microsoft Edge, Windows, localhost, en |
+| T-13 | navigation | Open Projects from Kazakh Home, then switch to Russian and English. Inspect the introduction and both project cards in each language. | Each version describes how the portfolio was built and tested and explains my contribution to both projects. | All three versions showed the HTML/JSON build note, the Chrome and Edge filter test, Add Field for MatchUp, and animation and Sorting Layers work for StrikeZone. | PASS | Chrome, Windows, localhost, kk/ru/en |
+| T-14 | navigation | Open Kazakh Home, read the introduction and select Бағдарламалаудан тыс. | Home identifies my studies at KBTU, and Beyond Coding opens in Kazakh with a sentence about football. | Home mentioned KBTU and Information Systems. /kk/beyond-coding.html opened and displayed “Мен футболға қызығамын.” | PASS | Chrome, Windows, localhost, kk |
+| T-15 | links | Open Kazakh Home, read the footer privacy statement and follow GitHub профилі. | The footer explains how search text is handled and links to my GitHub profile. | The statement said search text is neither sent nor stored. The link opened https://github.com/KabylDaryn. | PASS | Chrome, Windows, localhost, kk |
+| T-16 | accessibility | Tab to the English project filter and type StrikeZone. | Focus stays visible and only StrikeZone appears. | The input had a visible focus outline and only the StrikeZone card remained. | PASS | Chrome, Windows, localhost |
+| T-17 | language switching | From each of the 12 localized pages, switch to both other languages. Compare the destination URL, lang, heading, title, meta description and navigation labels with the target translation file. | Each switch opens the same logical page with the expected localized text and metadata. | All 24 transitions passed. | PASS | Playwright via GitHub Copilot, localhost, en/kk/ru |
+| T-18 | responsive layout | Open all 12 pages at 320, 390 and 1440 px. Compare scrollWidth with clientWidth and activate all seven navigation and language links using Tab and Enter. | No horizontal overflow. Links remain visible and open the expected destinations. | All 36 page/width cases passed. All 252 keyboard activations reached the expected destination. | PASS | Playwright via GitHub Copilot, localhost, en/kk/ru |
+| T-19 | deployed-site | Open the public Kazakh Projects page in Chrome and enter StrikeZone in the filter. | Only the StrikeZone card and its screenshot remain visible. | The public page displayed Kazakh controls and one matching card with the Unity screenshot. | PASS | Chrome, Windows, InfinityFree, kk |
 
 ### 7.3 Automated checks
 
@@ -332,10 +342,12 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Python course checker (`tests/check_tsis.py`) | Scanned the site directory for prohibited files and key-like strings, checked for student ID and phone-number patterns, and inspected HTML metadata and image alt attributes. | W2, W3 and W6 passed on the local build. |
 
 ```text
-(paste here)
+W2 PASS — clean, 0.2 MB
+W3 PASS — no student ID or phone number found
+W6 PASS — UTF-8, a title, every image with alt
 ```
 
 ### 7.4 Manual user test
@@ -350,12 +362,12 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Public verification pending | Local tests used http://localhost:8000. The public InfinityFree URL must be checked after deployment. |
+| Input validation | Local filter tested | T-01 found StrikeZone by title. In T-02, the unmatched query zzz displayed a Kazakh no-results message. |
+| Secret handling | Automated local scan passed | W2 scanned site/ for prohibited files and key-like strings and reported: clean, 0.2 MB. |
+| Authentication | No login required | The portfolio pages are public. The site has no user accounts, passwords or protected pages. |
+| Graceful failure | Recovery from an empty result tested | In T-02, keyboard activation of the reset button cleared the search and restored both project cards. |
+| Backup of source files | Prototype and implementation evidence pushed to GitHub | The first prototype is preserved in commit 91cefc9. Commit 8b4d7a8 contains the updated report and AI evidence. |
 
 ---
 
@@ -401,7 +413,7 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
+| Public URL (https://…) | https://daryn-portfolio.infinityfreeapp.com/kk/projects.html|
 | Final commit | |
 | Release tag | |
 | Launch date | |

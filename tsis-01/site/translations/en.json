@@ -1,77 +1,79 @@
 {
-  "siteName": "Daryn",
-  "skipLabel": "Skip to content",
-  "navigationLabel": "Main navigation",
-  "sectionNavigationLabel": "Explore sections",
-  "languageLabel": "Choose language",
-  "navigation": {
-    "home": "Home",
-    "projects": "Projects",
-    "exploring": "Exploring IT",
-    "beyond": "Beyond Coding"
-  },
-  "footer": {
-    "github": "GitHub profile",
-    "privacyHeading": "Privacy",
-    "privacyText": "This site has no accounts, contact forms, cookies, analytics or trackers. The project filter runs in your browser; its search text is not sent or saved by this site. The static host may process ordinary page requests. The GitHub link opens a separate service."
-  },
-  "pages": {
-    "home": {
-      "title": "Daryn, so far. — Home",
-      "description": "An introduction to Daryn, an Information Systems student at KBTU, with links to projects, IT interests and football.",
-      "heading": "Daryn, so far.",
-      "intro": "I study Information Systems at KBTU. This portfolio introduces my MatchUp coursework project and a 2D Unity prototype. I am still exploring career options in IT, including business analysis.",
-      "links": [
-        {
-          "title": "Projects",
-          "description": "MatchUp and StrikeZone"
-        },
-        {
-          "title": "Exploring IT",
-          "description": "Business analysis and career options"
-        },
-        {
-          "title": "Beyond Coding",
-          "description": "An interest in football"
-        }
-      ]
-    },
-    "projects": {
-      "title": "Projects — Daryn",
-      "description": "Coursework project MatchUp and StrikeZone, a 2D Unity prototype.",
-      "heading": "Projects",
-      "intro": "A couple of projects from my coursework and exploration.",
-      "filterLabel": "Filter projects by title",
-      "filterPlaceholder": "Type a project title",
-      "clear": "Show all projects",
-      "noResults": "No projects match that title.",
-      "projects": [
-        {
-          "title": "MatchUp",
-          "description": "A coursework project featuring a sports venue directory."
-        },
-        {
-          "title": "StrikeZone",
-          "description": "A 2D prototype made with Unity."
-        }
-      ]
-    },
-    "exploring": {
-      "title": "Exploring IT — Daryn",
-      "description": "Business analysis is one of Daryn's interests while exploring career options in IT.",
-      "heading": "Exploring IT",
-      "paragraphs": [
-        "Business analysis is one of my interests in Information Technology.",
-        "I am still exploring my career options and learning about different paths in IT."
-      ]
-    },
-    "beyond": {
-      "title": "Beyond Coding — Daryn",
-      "description": "A little about Daryn's interest in football beyond coursework and coding.",
-      "heading": "Beyond Coding",
-      "paragraphs": [
-        "I am interested in football."
-      ]
-    }
-  }
+    "siteName":  "Daryn",
+    "skipLabel":  "Skip to content",
+    "navigationLabel":  "Main navigation",
+    "sectionNavigationLabel":  "Explore sections",
+    "languageLabel":  "Choose language",
+    "navigation":  {
+                       "home":  "Home",
+                       "projects":  "Projects",
+                       "exploring":  "Exploring IT",
+                       "beyond":  "Beyond Coding"
+                   },
+    "footer":  {
+                   "github":  "GitHub profile",
+                   "privacyHeading":  "Privacy",
+                   "privacyText":  "This site has no accounts, contact forms, cookies, analytics or trackers. The project filter runs in your browser; its search text is not sent or saved by this site. The static host may process ordinary page requests. The GitHub link opens a separate service."
+               },
+    "pages":  {
+                  "home":  {
+                               "title":  "Daryn, so far. — Home",
+                               "description":  "An introduction to Daryn, an Information Systems student at KBTU, with links to projects, IT interests and football.",
+                               "heading":  "Daryn, so far.",
+                               "intro":  "I study Information Systems at KBTU. This portfolio introduces my MatchUp coursework project and a 2D Unity prototype. I am still exploring career options in IT, including business analysis.",
+                               "links":  [
+                                             {
+                                                 "title":  "Projects",
+                                                 "description":  "MatchUp and StrikeZone"
+                                             },
+                                             {
+                                                 "title":  "Exploring IT",
+                                                 "description":  "Business analysis and career options"
+                                             },
+                                             {
+                                                 "title":  "Beyond Coding",
+                                                 "description":  "An interest in football"
+                                             }
+                                         ]
+                           },
+                  "projects":  {
+                                   "title":  "Projects — Daryn",
+                                   "description":  "Coursework project MatchUp and StrikeZone, a 2D Unity prototype.",
+                                   "heading":  "Projects",
+                                   "intro":  "Here are two projects I worked on at KBTU. I built this portfolio from shared HTML templates and JSON translation files. I tested the project filter in Chrome and Edge: when I searched for StrikeZone, only its card remained visible.",
+                                   "filterLabel":  "Filter projects by title",
+                                   "filterPlaceholder":  "Type a project title",
+                                   "clear":  "Show all projects",
+                                   "noResults":  "No projects match that title.",
+                                   "projects":  [
+                                                    {
+                                                        "title":  "MatchUp",
+                                                        "description":  "I implemented Add Field so users can add a football pitch by entering its name, address and other details. Once added, the pitch appears in the directory, where other players can find it and plan a game.",
+                                                        "imageAlt":  "Three sports facilities in the MatchUp venue directory."
+                                                    },
+                                                    {
+                                                        "title":  "StrikeZone",
+                                                        "description":  "I worked on the character and weapon visuals. I set up leg animations for Idle, Walk and Run and added animations for the pistol, rifle and shotgun. I separated the torso and leg sprites and adjusted Unity's Sorting Layers so the torso stays visible when the character fires.",
+                                                        "imageAlt":  "Top-down view of the player and obstacles in the StrikeZone Unity prototype."
+                                                    }
+                                                ]
+                               },
+                  "exploring":  {
+                                    "title":  "Exploring IT — Daryn",
+                                    "description":  "Business analysis is one of Daryn\u0027s interests while exploring career options in IT.",
+                                    "heading":  "Exploring IT",
+                                    "paragraphs":  [
+                                                       "Business analysis is one of my interests in Information Technology.",
+                                                       "I am still exploring my career options and learning about different paths in IT."
+                                                   ]
+                                },
+                  "beyond":  {
+                                 "title":  "Beyond Coding — Daryn",
+                                 "description":  "A little about Daryn\u0027s interest in football beyond coursework and coding.",
+                                 "heading":  "Beyond Coding",
+                                 "paragraphs":  [
+                                                    "I am interested in football."
+                                                ]
+                             }
+              }
 }

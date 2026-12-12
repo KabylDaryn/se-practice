@@ -356,7 +356,7 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| Classmate | Read the Kazakh text on Beyond Coding and Exploring IT. | Beyond Coding felt too short. The football sentence and the IT introduction sounded unnatural to the tester. | Revision in progress. |
+| Classmate | Read the Kazakh text on Beyond Coding and Exploring IT. | Beyond Coding felt too short. The football sentence and the IT introduction sounded unnatural to the tester. | I expanded the football section and revised the Kazakh wording on Beyond Coding and Exploring IT. I rebuilt the site and verified both updated pages on the public URL. |
 
 ### 7.5 Security and dependability
 

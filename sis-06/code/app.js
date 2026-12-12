@@ -25,3 +25,6 @@ document.querySelector('form').addEventListener('submit', event => {
   event.preventDefault();
   showResult(validate(input.value));
 });
+
+result.textContent = '';
+document.querySelector('button').disabled = false;

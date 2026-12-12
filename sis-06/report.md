@@ -1,8 +1,10 @@
 # SIS #06 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Kabyl Daryn  
+**Group:** Monday 16:00  
+**Date:** 2026-12-12
+
+> AI-authored worked example. All judgments and the sample reflection are from Codex. Pending independent student review.
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,14 +15,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Application (name, and what it does in one line) | |
-| The feature (one line) | |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | |
-| Code-based stack (language, framework) | |
-| Low-code platform and plan | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Environment (OS, browser, editor, runtime versions) | |
+| Application (name, and what it does in one line) | Seat Check for a fictional print workshop |
+| The feature (one line) | Check whether one group fits the remaining seats |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | new |
+| Code-based stack (language, framework) | JavaScript, HTML and CSS without a framework |
+| Low-code platform and plan | SurveyJS Form Library 3.3.1, free MIT edition |
+| Assistant (tool) | OpenAI Codex |
+| Exact model (with its version, or `not displayed`) | GPT-6 |
+| Environment (OS, browser, editor, runtime versions) | Windows, Chrome 158.0.8127.108, Codex editor, Node 24.13.1, Python 3.14.3 |
 
 ---
 
@@ -31,6 +33,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 <!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
      and what is out of scope. Write below this line -->
 
+A volunteer at a campus print workshop answers questions from groups arriving together. The workshop allows groups of up to four people, but only three seats remain in the current session. A group of four is therefore a valid request that the volunteer cannot accommodate. If the interface treats that case like a typing mistake, the volunteer may keep correcting a perfectly valid entry.
+
+Seat Check lets the volunteer enter one group size and check whether the group fits. A successful check displays Available. A valid request that exceeds current capacity displays Not enough seats. Invalid entries get a short instruction explaining how to correct the input. The volunteer can repeat the check for another group without undoing the previous one.
+
+This exercise uses one fictional session and a fixed snapshot of its remaining capacity. Checking availability never reserves a place, collects a name, changes the seat count or promises admission. There is no login, waitlist, payment, live inventory feed or coordination between devices. The comparison measures whether two local interfaces give the same answer to the same question.
+
 ### 2.2 Acceptance criteria
 
 Four to six, AC1–AC6. **Kind:** `normal`, `invalid input` or `failure`. At least one `invalid input`
@@ -38,27 +46,28 @@ and one `failure`.
 
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | 1 through 3 show Available | normal | Check both ends and 2 |
+| AC2 | Empty or non-digit input shows Enter 1 to 4 | invalid input | Clear the field and try text |
+| AC3 | 0 and 5 show Enter 1 to 4 | invalid input | Try each adjacent value |
+| AC4 | 4 shows Not enough seats | failure | Request the maximum |
+| AC5 | Checking 2 twice gives Available both times | normal | Repeat without changing capacity |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | Single-line text, one ASCII digit 1 through 4 |
+| Outputs | Available or Not enough seats for valid requests |
+| Rules | Compare the validated size to three. No writes or holds. |
+| Error feedback | Enter 1 to 4 for all invalid entries |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | 2 | Available |
+| 2 | 1 | Available |
+| 3 | 4 | Not enough seats |
 
 ---
 
@@ -143,14 +152,16 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | 2 | Available | | | | |
+| T2 | boundary | 1 | Available | | | | |
+| T3 | boundary | 4 | Not enough seats | | | | |
+| T4 | boundary | 0 | Enter 1 to 4 | | | | |
+| T5 | boundary | 5 | Enter 1 to 4 | | | | |
+| T6 | invalid | empty | Enter 1 to 4 | | | | |
+| T7 | invalid | 2.5 | Enter 1 to 4 | | | | |
+| T8 | repeated | 2 twice | Available twice | | | | |
+| T9 | error | 4 after 3 | Available then Not enough seats | | | | |
+| T10 | invalid | two | Enter 1 to 4 | | | | |
 
 ---
 

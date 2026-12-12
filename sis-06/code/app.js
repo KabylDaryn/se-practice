@@ -9,6 +9,11 @@ function checkSeats(size) {
 const input = document.querySelector('#size');
 const result = document.querySelector('output');
 
+input.addEventListener('input', () => {
+  result.textContent = '';
+  delete result.dataset.state;
+});
+
 function showResult(size) {
   const available = size !== null && checkSeats(size);
   result.dataset.state = available ? 'success' : 'error';

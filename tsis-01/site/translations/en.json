@@ -58,22 +58,30 @@
                                                     }
                                                 ]
                                },
-                  "exploring":  {
-                                    "title":  "Exploring IT — Daryn",
-                                    "description":  "Business analysis is one of Daryn\u0027s interests while exploring career options in IT.",
-                                    "heading":  "Exploring IT",
-                                    "paragraphs":  [
-                                                       "Business analysis is one of my interests in Information Technology.",
-                                                       "I am still exploring my career options and learning about different paths in IT."
-                                                   ]
-                                },
-                  "beyond":  {
-                                 "title":  "Beyond Coding — Daryn",
-                                 "description":  "A little about Daryn\u0027s interest in football beyond coursework and coding.",
-                                 "heading":  "Beyond Coding",
-                                 "paragraphs":  [
-                                                    "I am interested in football."
-                                                ]
-                             }
+                    "exploring": {
+                        "title": "Exploring IT — Daryn",
+                        "description": "Daryn's interests in software development, business analysis and information technology.",
+                        "heading": "Exploring IT",
+                        "paragraphs": [
+                            "Technology is more than just writing code. I'm interested in understanding how digital systems work, how businesses use technology, and how software can solve real-world problems.",
+                            "Software development is one of the areas I enjoy exploring. I like building applications, experimenting with different technologies, and turning ideas into working products.",
+                            "I'm also interested in business analysis. I enjoy the idea of understanding business needs, identifying problems, and finding ways to improve processes through technology.",
+                            "During my studies at KBTU, I've gained experience with programming, databases, software engineering, and cybersecurity. Each subject gives me a different perspective on the IT industry.",
+                            "I'm still exploring my career options. My goal is to combine technical knowledge, analytical thinking, and creativity to build useful solutions."
+                        ]
+                    },
+                  "beyond": {
+                        "title": "Beyond Coding — Daryn",
+                        "description": "Discover Daryn's interests in football, gaming and life outside technology.",
+                        "heading": "Beyond Coding",
+                        "paragraphs": [
+                            "There is more to me than technology and university projects. Outside my studies, I enjoy football, gaming, and spending time with friends.",
+                            "Football is one of my biggest passions. I enjoy both playing and watching the game. I'm a dedicated FC Barcelona supporter, and Lionel Messi has always been my favourite football player.",
+                            "I enjoy following Barcelona's matches and keeping up with football. What I appreciate most about the sport is the combination of teamwork, competition, strategy, and passion.",
+                            "Gaming is another interest of mine. I enjoy exploring different games, especially competitive and multiplayer experiences. I also like seeing how games are designed and developed.",
+                            "I believe that life outside studying is just as important. New experiences, hobbies, friendships, and challenges help me grow as a person.",
+                            "Keep learning, stay curious, and enjoy every part of the journey."
+                        ]
+                    }
               }
 }

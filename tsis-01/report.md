@@ -114,7 +114,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-11 | `8b15405` | | Added the sitemap, desktop and mobile wireframes, a language-switch sequence diagram and a component diagram. |
 | CP3 Prototype | 2026-12-11 | `91cefc9` | | Committed the first AI-generated prototype unchanged: four pages in each of three languages, shared templates and a project filter. |
 | CP4 Quality | 2026-12-12 | `0e25496` | | Added project screenshots and localized descriptions, fixed same-language navigation, and recorded filter, keyboard and responsive layout tests. |
-| CP5 Launch | | | | |
+| CP5 Launch | 2026-12-12 | `90f51fd` | | Recorded the public InfinityFree URL and added desktop, mobile and three language screenshots. |
 ---
 
 ## 3. Task 2 — content, privacy and ethics
@@ -356,7 +356,7 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| Classmate | Read the Kazakh text on Beyond Coding and Exploring IT. | Beyond Coding felt too short. The football sentence and the IT introduction sounded unnatural to the tester. | Revision in progress. |
 
 ### 7.5 Security and dependability
 
@@ -375,37 +375,32 @@ With at least one other person. Their role, not their name.
 
 ### 8.1 Context engineering
 
-What the assistant received, instead of a vague prompt.
-
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | I directed Copilot to sections 2.2, 2.3 and 7 of report.md. These sections defined the requirements, acceptance criteria and tests already run. I asked it to identify gaps against specific FR, NFR or AC identifiers. |
+| Repository map | I opened se-practice in VS Code and asked Copilot to inspect the current working tree under tsis-01/. The site/ directory contains the generator, templates, translations, assets and generated pages. The report and course checkers are outside site/. |
+| Constraints | I requested a read-only review. Each finding needed evidence, a suggested action and a repeatable verification step. I asked the agent to distinguish browser checks from source inspection and identify anything it could not verify locally. |
+| Relevant files | I named report.md, site/AGENTS.md and site/build.py. I also directed the agent to the templates, translation files, CSS, JavaScript and generated HTML so it could compare the source with what visitors actually see. |
 
 ### 8.2 The agentic review
 
-The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
-security, accessibility and maintainability.
-
 ```text
-(paste here)
+Review my current TSIS 01 portfolio as a code reviewer. Read tsis-01/report.md sections 2.2, 2.3 and 7, plus site/AGENTS.md. Inspect the local working tree, including the current CP4 changes in site/build.py, templates, translations, CSS, JavaScript and generated HTML.
+
+Check the implementation against the actual requirements and acceptance criteria. Focus on language-preserving navigation, translated metadata and image alt text, keyboard accessibility, responsive layout, project filtering, security and maintainability.
+
+Return a numbered list of findings. For each finding, give the relevant requirement or AC, the file or page, the evidence you observed, a suggested action and a verification step I can repeat. Distinguish checks you ran from conclusions based on reading the source. If you cannot verify something locally, say so. Leave all files unchanged.
 ```
 
 ### 8.3 Suggestions and decisions
 
-At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
-
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-
----
+| 1 | Complete the missing language-switch evidence for AC-04. | accepted | The initial manual tests covered Projects. The criterion also applies to Home, Exploring IT and Beyond Coding. | T-17 passed all 24 transitions. It checked the destination, HTML language, heading, title, description and navigation labels against the target translation file. |
+| 2 | Complete the viewport and navigation evidence for AC-05. | accepted | The manual 320 px checks left other pages, languages and widths untested. | T-18 passed all 36 page/width cases at 320, 390 and 1440 px. All 252 keyboard link activations reached their expected destinations. |
+| 3 | Verify behavior on the public host and record deployment evidence. | accepted | Local tests could not establish that the uploaded site served its images and filter correctly. | In T-19, the public Kazakh Projects page displayed the StrikeZone screenshot and filtered the list to one card. Commit 90f51fd added five launch screenshots. |
+| 4 | Add the author's contribution and a real build/testing example to Projects for FR-02 and AC-02. | corrected | The prototype described both projects, but a visitor could not tell which features I implemented. I added my Add Field contribution for MatchUp, my animation and Sorting Layers work for StrikeZone, and the Chrome/Edge filter example. | T-13 verified the revised content in kk, ru and en. The changes are recorded in commit 0e25496. |
+| 5 | Use a green result for L4 and L9–L15 to verify that the missing acceptance traceability has been fixed. | rejected | I rejected this as the verification method for AC-04 and AC-05. L9 checks that the report links criteria to tests. Other checks in that range cover separate deliverables, including the reflection. The browser runs directly test the two criteria. | T-17 and T-18 record the browser results. In the later checker run, L9 passed while L15 still failed because the reflection was empty. |
 
 ## 9. Task 8 — deployment and launch
 

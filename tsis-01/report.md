@@ -409,7 +409,7 @@ Return a numbered list of findings. For each finding, give the relevant requirem
 | | |
 | --- | --- |
 | Public URL (https://…) | https://daryn-portfolio.infinityfreeapp.com/ |
-| Final commit | `0e25496` |
+| Final commit | `5abe339` |
 | Release tag | `tsis-01-release` |
 | Launch date | 2026-12-12 |
 | Hosting limitations | One external check returned HTTP 503. The public site subsequently opened in Chrome. |
@@ -421,11 +421,11 @@ Return a numbered list of findings. For each finding, give the relevant requirem
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | Opened all four pages in English, Kazakh and Russian. Across 24 language switches, the destination language and heading matched the browser test. |
+| Every navigation path | PASS | Clicked 48 main-navigation links and 24 language links across the 12 pages. All 72 opened their linked destinations. |
+| Every asset (images, fonts, styles) | PASS | The stylesheet and JavaScript loaded over HTTPS. Both project screenshots loaded and decoded. The browser reported HTTP 200 on the initial image requests and 304 on cached requests. |
+| Every form | PASS | Tested the project filter in all three languages. Searching for StrikeZone showed one card. Searching for zzz showed the translated empty-result message. Reset restored both cards and returned focus to the search field. |
+| Mobile layout | PASS | At a 390 px browser viewport, all 12 pages fit without horizontal overflow. The navigation and language links fit on screen, and all 72 tested link activations succeeded. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -447,3 +447,20 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+## 10. Reflection
+
+The development of my portfolio changed significantly from the initial prompt to the published website. At the beginning, my goal was to create a simple personal portfolio introducing me as an Information Systems student at KBTU. I wanted four pages: Home, Projects, Exploring IT and Beyond Coding. I also required three languages (English, Kazakh and Russian), responsive design, a project filter and a consistent visual style.
+
+During the implementation phase, I used GitHub Copilot in Agent mode in VS Code. Instead of creating separate websites for each language, the implementation used shared HTML templates and separate JSON translation files. This made the structure easier to maintain because the same page templates could display different content depending on the selected language. Copilot also created the build script, CSS, JavaScript filter, README.md and AGENTS.md. I kept control over Git commits and asked the agent to modify only the site directory.
+
+The first version contained basic information about me. However, after reviewing the published website, I noticed that some sections were too short. For example, Beyond Coding originally contained only one sentence about football, while Exploring IT had only two short paragraphs. I decided to improve the personal content rather than change the entire design. I expanded these sections with information about my interests in software development, business analysis and cybersecurity, as well as football, FC Barcelona, Lionel Messi and gaming. I also prepared corresponding English, Kazakh and Russian translations.
+
+For testing, I used GitHub Copilot with Playwright. I checked two important acceptance criteria. AC-04 covered language switching: 24 transitions were executed, and all 24 passed. The checks included URLs, HTML language attributes, headings, page titles, meta descriptions and navigation labels compared with the translation files. AC-05 covered responsive layout: 36 page and viewport combinations were tested at widths of 320, 390 and 1440 pixels. All 36 cases passed. Additionally, all 252 keyboard navigation activations reached their expected destinations. No source files were changed during this testing phase.
+
+After implementation and local verification, I published the portfolio using InfinityFree. The website became accessible through a public URL, allowing me to review the pages outside the local development environment.
+
+There are still some limitations. The portfolio is a static website without user accounts, a backend, a database or contact forms. The project filter works locally in the browser. The current content could also be improved with more personal details, project screenshots and a clearer presentation of my individual contributions. Furthermore, the expanded translations need to be rebuilt and tested again after integration.
+
+My next improvement is to make the portfolio more personal by adding an About Me section, more detailed project explanations, relevant screenshots and better visual presentation. I also want to review all three language versions on the published website.
+
+Overall, this project taught me that AI-assisted development is not simply about generating code. Writing clear requirements, reviewing AI output, testing actual functionality and making independent decisions are equally important. I learned to treat AI as a development assistant rather than blindly accepting everything it produces.

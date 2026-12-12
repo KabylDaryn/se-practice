@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$description">
+  <title>$title</title>
+  <link rel="stylesheet" href="$stylesheet">
+  <script src="$script" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">$skip_label</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-name" href="$home_href">$site_name</a>
+      <nav class="language-switch" aria-label="$language_label">
+        $language_switch
+      </nav>
+    </div>
+    <nav class="site-navigation" aria-label="$navigation_label">
+      $navigation
+    </nav>
+  </header>
+  <main id="main" class="page-shell">
+    $page_content
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="github-link" href="https://github.com/KabylDaryn">$github_label</a>
+      <section class="privacy-note" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading">$privacy_heading</h2>
+        <p>$privacy_text</p>
+      </section>
+    </div>
+  </footer>
+</body>
+</html>

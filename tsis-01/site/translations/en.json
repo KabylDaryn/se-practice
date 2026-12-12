@@ -1,0 +1,86 @@
+{
+    "siteName":  "Daryn",
+    "skipLabel":  "Skip to content",
+    "navigationLabel":  "Main navigation",
+    "sectionNavigationLabel":  "Explore sections",
+    "languageLabel":  "Choose language",
+    "navigation":  {
+                       "home":  "Home",
+                       "projects":  "Projects",
+                       "exploring":  "Exploring IT",
+                       "beyond":  "Beyond Coding"
+                   },
+    "footer":  {
+                   "github":  "GitHub profile",
+                   "privacyHeading":  "Privacy",
+                   "privacyText":  "This site has no accounts, contact forms, cookies, analytics or trackers. The project filter runs in your browser; its search text is not sent or saved by this site. The static host may process ordinary page requests. The GitHub link opens a separate service."
+               },
+    "pages":  {
+                  "home":  {
+                               "title":  "Daryn, so far. — Home",
+                               "description":  "An introduction to Daryn, an Information Systems student at KBTU, with links to projects, IT interests and football.",
+                               "heading":  "Daryn, so far.",
+                               "intro":  "I study Information Systems at KBTU. This portfolio introduces my MatchUp coursework project and a 2D Unity prototype. I am still exploring career options in IT, including business analysis.",
+                               "links":  [
+                                             {
+                                                 "title":  "Projects",
+                                                 "description":  "MatchUp and StrikeZone"
+                                             },
+                                             {
+                                                 "title":  "Exploring IT",
+                                                 "description":  "Business analysis and career options"
+                                             },
+                                             {
+                                                 "title":  "Beyond Coding",
+                                                 "description":  "An interest in football"
+                                             }
+                                         ]
+                           },
+                  "projects":  {
+                                   "title":  "Projects — Daryn",
+                                   "description":  "Coursework project MatchUp and StrikeZone, a 2D Unity prototype.",
+                                   "heading":  "Projects",
+                                   "intro":  "Here are two projects I worked on at KBTU. I built this portfolio from shared HTML templates and JSON translation files. I tested the project filter in Chrome and Edge: when I searched for StrikeZone, only its card remained visible.",
+                                   "filterLabel":  "Filter projects by title",
+                                   "filterPlaceholder":  "Type a project title",
+                                   "clear":  "Show all projects",
+                                   "noResults":  "No projects match that title.",
+                                   "projects":  [
+                                                    {
+                                                        "title":  "MatchUp",
+                                                        "description":  "I implemented Add Field so users can add a football pitch by entering its name, address and other details. Once added, the pitch appears in the directory, where other players can find it and plan a game.",
+                                                        "imageAlt":  "Three sports facilities in the MatchUp venue directory."
+                                                    },
+                                                    {
+                                                        "title":  "StrikeZone",
+                                                        "description":  "I worked on the character and weapon visuals. I set up leg animations for Idle, Walk and Run and added animations for the pistol, rifle and shotgun. I separated the torso and leg sprites and adjusted Unity's Sorting Layers so the torso stays visible when the character fires.",
+                                                        "imageAlt":  "Top-down view of the player and obstacles in the StrikeZone Unity prototype."
+                                                    }
+                                                ]
+                               },
+                    "exploring": {
+                        "title": "Exploring IT — Daryn",
+                        "description": "Daryn's interests in software development, business analysis and information technology.",
+                        "heading": "Exploring IT",
+                        "paragraphs": [
+                            "Technology is more than just writing code. I'm interested in understanding how digital systems work, how businesses use technology, and how software can solve real-world problems.",
+                            "Software development is one of the areas I enjoy exploring. I like building applications, experimenting with different technologies, and turning ideas into working products.",
+                            "I'm also interested in business analysis. I enjoy the idea of understanding business needs, identifying problems, and finding ways to improve processes through technology.",
+                            "During my studies at KBTU, I've gained experience with programming, databases, software engineering, and cybersecurity. Each subject gives me a different perspective on the IT industry.",
+                            "I'm still exploring my career options. My goal is to combine technical knowledge, analytical thinking, and creativity to build useful solutions."
+                        ]
+                    },
+                  "beyond": {
+                        "title": "Beyond Coding — Daryn",
+                        "description": "Discover Daryn's interests in football, gaming and life outside technology.",
+                        "heading": "Beyond Coding",
+                        "paragraphs": [
+                            "There is more to me than technology and university projects. Outside my studies, I enjoy football, gaming, and spending time with friends.",
+                            "Football is one of my biggest passions. I enjoy both playing and watching the game. I'm a dedicated FC Barcelona supporter, and Lionel Messi has always been my favourite football player.",
+                            "Gaming is another interest of mine. I enjoy exploring different games, especially competitive and multiplayer experiences. I also like seeing how games are designed and developed.",
+                            "I believe that life outside studying is just as important. New experiences, hobbies, friendships, and challenges help me grow as a person.",
+                            "Keep learning, stay curious, and enjoy every part of the journey."
+                        ]
+                    }
+              }
+}

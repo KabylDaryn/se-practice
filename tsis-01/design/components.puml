@@ -1,0 +1,26 @@
+@startuml
+title Portfolio components
+left to right direction
+
+package "Build time" {
+  [Page templates] as Templates
+  [Translations: kk, ru, en] as Translations
+  [Page builder] as Builder
+
+  Builder ..> Templates : reads layouts
+  Builder ..> Translations : reads text
+}
+
+package "Published on InfinityFree" {
+  [Localized HTML pages] as Pages
+  [Shared stylesheet] as Styles
+  [Project filter] as Filter
+  [Project screenshots] as Images
+
+  Pages ..> Styles : all pages load CSS
+  Pages ..> Filter : Projects loads JavaScript
+  Pages ..> Images : Projects displays screenshots
+}
+
+Builder --> Pages : generates before upload
+@enduml

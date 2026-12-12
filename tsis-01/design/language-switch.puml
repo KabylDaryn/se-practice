@@ -1,0 +1,17 @@
+@startuml
+title Language switch on the Projects page
+
+actor Visitor
+participant Browser
+participant "InfinityFree host" as Host
+
+Visitor -> Browser: Open the English Projects page
+Browser -> Host: GET /projects.html
+Host --> Browser: English Projects page
+
+Visitor -> Browser: Select Qazaqsha
+Browser -> Host: GET /kk/projects.html
+Host --> Browser: Kazakh Projects page
+Browser --> Visitor: Show Projects in Kazakh
+
+@enduml
